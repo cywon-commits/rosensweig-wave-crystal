@@ -34,6 +34,28 @@ Companion: `rosensweig-lattice-dynamics` (Paper I, phonons of the spike lattice)
 | Template walls | width 1.5–4.5/k_c ≪ ξ (sharp-wall regime) | 07 | numerically checked |
 | Viscous damping | Q_top = ℓ_damp/ξ = (half gap in ω)/(2ν⟨k²⟩) ∝ k_cR sin(Θ/3)/ν̃ | 08 | leading order |
 
+### Nonlinear Θ ≠ 0 equilibria (full magnetostatic free-surface solver of Paper I, M = M_c, real amplitude)
+
+χ = 0.5 (k_cR₀ = 0.084) and χ = 1 (k_cR₀ = 0.155); template p_h = H Σⱼ cos(Gⱼ·x + π/6). N = 18, checked at N = 24.
+
+| Result | χ = 0.5 | χ = 1 | Script |
+|---|---|---|---|
+| Θ/Θ_reduced at small H (γ_eff vs 3β) | 1.13 (0.53 vs 0.60) | 1.43 (0.70 vs 1.00) | 09, 11 |
+| Θ reached at the largest H; R/R₀ there | 0.67; 2.2 | 0.89; 2.7 | 09 |
+| Upper-doublet (wall-gap) Dirac splitting / Θ, Θ → 0 | 0.0565 (N = 24: 0.0565) | 0.155 (N = 24: 0.155) | 11 |
+| Two-triplet formula (Paper I notes 6.4), b–b flux 2Θ | 0.0587 | 0.214 | rld kpoint_dirac |
+| Single-triplet O(R) | 0.0236 | 0.0638 | model |
+| Lower-doublet splitting / Θ (formula) | 0.0061 (0.0127) | 0.0033 (0.032) | 11 |
+| Phase of the 2G harmonic / Θ (product rule 2/3) | 0.39 | 0.15 | — |
+| Fitted b–b flux coefficient f (2 at leading order) | 1.59 (fits both doublets) | 1.15 (upper still 0.188) | 11 |
+| Dirac velocity dω²/dq of the upper doublet (O(R): 0.155) | 0.134 | 0.090 | 09 |
+| ξ = v/m at Θ ≈ 0.2 (O(R) at the same R) | 19 (57) | 5 (20) | 11 |
+| Q_top at η = 5 mPa·s, Θ = 0.4–0.7 | 1.0–1.9 | 1.0–1.5 | 11 |
+| Berry flux of the upper doublet, Θ = 0.24, \|q−K\| ≤ 0.05 / 0.1 | +0.084, −0.050 / +0.156, −0.099 (massive Dirac ±0.083 / ±0.198) | — | 10 |
+
+The C₃ label of each K level (eigenvalue e^{2πin/3} about the template's C₃ centre) identifies the doublet
+members through level crossings; the lower doublet of χ = 1 changes the sign of its mass near Θ ≈ 0.66.
+
 ## Reproduce
 
 ```bash
@@ -51,14 +73,28 @@ python make_figures.py
 cd .. && python -m pytest tests
 ```
 
+Nonlinear part (Paper I solver, `pip install -r requirements-nonlinear.txt`, or `PYTHONPATH=<rld checkout>/src`):
+
+```bash
+cd scripts
+python 09_nonlinear_theta.py 0.5 18 12       # ~10-20 min each
+python 09_nonlinear_theta.py 1.0 18 12
+python 09_nonlinear_theta.py 0.5 24 14 1e-4,2.346e-4,5.506e-4,1.292e-3 noslope   # convergence, ~25 min
+python 09_nonlinear_theta.py 1.0 24 14 1e-4,3.022e-4,9.132e-4,2.759e-3 noslope
+python 10_nonlinear_chern.py 0.5 18 12 7.114e-3 0.05,0.1,0.2 16                 # ~30 min
+python 11_nonlinear_qtop.py 24 && python 11_nonlinear_qtop.py 18                 # seconds
+python make_fig_nonlinear.py
+```
+
 | Figure | Data | Command |
 |---|---|---|
 | `figures/fig_theta_wall_valley.png` | valley_chern_*.csv, envelope_walls.npz, wall_supercell.npz | `python scripts/make_figures.py` |
 | `figures/fig_limits_template.png` | limits_beta_correction.csv, theta_susceptibility.csv, gap_universal.csv | same |
 | `figures/fig_wall_profile_damping.png` | wall_stiffness.csv, wall_profiles.npz, viscous_damping.csv | same |
+| `figures/fig_nonlinear_dirac.png` | nonlinear_dirac_*.csv, nonlinear_theta_*_N24.npz, nonlinear_chern_*.npz | `python scripts/make_fig_nonlinear.py` |
 
 ## Layout
 
 `src/wavecrystal/` model, supercell, envelope (K-valley three-wave model), chern, amplitude (template equations),
-wall (1D phase-field Θ walls) · `scripts/` one script per result · `data/` outputs (CSV, NPZ) ·
+wall (1D phase-field Θ walls), nonlinear (template-driven Θ ≠ 0 equilibria on Paper I's solver) · `scripts/` one script per result · `data/` outputs (CSV, NPZ) ·
 `figures/` · `tests/` regression checks of the analytic results · `manuscript/`.
