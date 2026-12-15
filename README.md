@@ -49,8 +49,8 @@ Companion: `rosensweig-lattice-dynamics` (Paper I, phonons of the spike lattice)
 | Phase of the 2G harmonic / Θ (product rule 2/3) | 0.39 | 0.15 | — |
 | Fitted b–b flux coefficient f (2 at leading order) | 1.59 (fits both doublets) | 1.15 (upper still 0.188) | 11 |
 | Dirac velocity dω²/dq of the upper doublet (O(R): 0.155) | 0.134 | 0.090 | 09 |
-| ξ = v/m at Θ ≈ 0.2 (O(R) at the same R) | 19 (57) | 5 (20) | 11 |
-| Q_top at η = 5 mPa·s, Θ = 0.4–0.7 | 1.0–1.9 | 1.0–1.5 | 11 |
+| ξ = v/m in 1/k_c, O(R) at the same R in brackets | 19 (57) at Θ = 0.18 | 4.6 (18) at Θ = 0.23 | 11 |
+| Q_top at η = 5 mPa·s (η = 2 mPa·s: × 2.5), Θ = 0.4–0.7 | 1.0–1.9 | 1.0–1.5 | 11 |
 | Berry flux of the upper doublet, Θ = 0.24, \|q−K\| ≤ 0.05 / 0.1 | +0.084, −0.050 / +0.156, −0.099 (massive Dirac ±0.083 / ±0.198) | — | 10 |
 
 The C₃ label of each K level (eigenvalue e^{2πin/3} about the template's C₃ centre) identifies the doublet
