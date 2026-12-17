@@ -56,6 +56,21 @@ Companion: `rosensweig-lattice-dynamics` (Paper I, phonons of the spike lattice)
 The C₃ label of each K level (eigenvalue e^{2πin/3} about the template's C₃ centre) identifies the doublet
 members through level crossings; the lower doublet of χ = 1 changes the sign of its mass near Θ ≈ 0.66.
 
+### Where the Θ phases of the two-triplet theory come from (scripts 12, 13)
+
+- Exact Schur reduction of the Θ ≠ 0 operators to the six K plane waves (script 12) reproduces the splittings
+  (χ = 0.5: 0.0572 vs 0.0572; χ = 1: 0.1535 vs 0.1551 at the smallest Θ). The antiunitary symmetry σ_v·T keeps
+  a_i–b_i bonds real and c₋ = c₊*; what is left are the phases of s_a, s_b, c₊ in K and in M separately.
+  Splitting budget (χ = 0.5, upper): s_a 0.023, s_b 0.005, c± 0.029 per Θ; χ = 1: 0.042, 0.043, 0.069.
+- K and M bonds carry different phases, and neither equals the lowest-order value (1/3, −2/3, 1/3 per Θ) that the
+  6.4 formula uses: χ = 0.5 upper K (0.52, −0.30, 0.47), M (0.27, 0.39, −0.03); χ = 1 upper K (0.83, 0.05, 0.57),
+  M (−0.12, −0.84, 0.09).
+- Winding rule (script 13): a bond is a sum of paths whose phase is wΘ/3, with w fixed mod 3 by the momentum
+  transfer (a–a, a–b first shell: w = 1, −2, …; b–b: 2, −1; a_i–b_i: 0). Re-phasing the O(R²) operators of the
+  Θ = 0 crystal by this rule gives the upper splitting 0.0584–0.0590 vs exact 0.0586 (χ = 0.5, Θ = 0.019);
+  keeping only the w = 1 vertex gives 0.0425. The O(R²) truncation already misplaces the lower group at Θ = 0
+  (χ = 0.5) and diverges at χ = 1 (k_cR = 0.155), so there only the exact reduction applies.
+
 ## Reproduce
 
 ```bash
@@ -83,6 +98,9 @@ python 09_nonlinear_theta.py 0.5 24 14 1e-4,2.346e-4,5.506e-4,1.292e-3 noslope  
 python 09_nonlinear_theta.py 1.0 24 14 1e-4,3.022e-4,9.132e-4,2.759e-3 noslope
 python 10_nonlinear_chern.py 0.5 18 12 7.114e-3 0.05,0.1,0.2 16                 # ~30 min
 python 11_nonlinear_qtop.py 24 && python 11_nonlinear_qtop.py 18                 # seconds
+python 12_kpoint_phases.py 0.5 18 12 1e-4,3e-4,1e-3                             # ~2 min each
+python 12_kpoint_phases.py 1.0 18 12 1e-4,3e-4,1e-3
+python 13_winding_model.py 0.5 18 12 3e-4 && python 13_winding_model.py 1.0 18 12 3e-4
 python make_fig_nonlinear.py
 ```
 
