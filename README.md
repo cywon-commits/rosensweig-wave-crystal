@@ -101,6 +101,8 @@ python 11_nonlinear_qtop.py 24 && python 11_nonlinear_qtop.py 18                
 python 12_kpoint_phases.py 0.5 18 12 1e-4,3e-4,1e-3                             # ~2 min each
 python 12_kpoint_phases.py 1.0 18 12 1e-4,3e-4,1e-3
 python 13_winding_model.py 0.5 18 12 3e-4 && python 13_winding_model.py 1.0 18 12 3e-4
+python 14_band_path.py orm && python 14_band_path.py nl 0.5 18 12 1.669e-2      # Gamma-M-K-Gamma bands, ~17 min
+python 15_gap_vs_theta.py && python make_paper_figures.py
 python make_fig_nonlinear.py
 ```
 
@@ -110,9 +112,19 @@ python make_fig_nonlinear.py
 | `figures/fig_limits_template.png` | limits_beta_correction.csv, theta_susceptibility.csv, gap_universal.csv | same |
 | `figures/fig_wall_profile_damping.png` | wall_stiffness.csv, wall_profiles.npz, viscous_damping.csv | same |
 | `figures/fig_nonlinear_dirac.png` | nonlinear_dirac_*.csv, nonlinear_theta_*_N24.npz, nonlinear_chern_*.npz | `python scripts/make_fig_nonlinear.py` |
+| `figures/fig1_patterns_bz.png` … `fig4_wall_modes.png` (paper Figs. 1–4) | bands_path_orm.npz, bands_path_nl_chi0.5_N18.npz, gap_vs_theta.csv, nonlinear_dirac_*.csv, wall_supercell.npz | `python scripts/make_paper_figures.py` |
 
 ## Layout
 
 `src/wavecrystal/` model, supercell, envelope (K-valley three-wave model), chern, amplitude (template equations),
 wall (1D phase-field Θ walls), nonlinear (template-driven Θ ≠ 0 equilibria on Paper I's solver) · `scripts/` one script per result · `data/` outputs (CSV, NPZ) ·
 `figures/` · `tests/` regression checks of the analytic results · `manuscript/`.
+
+### Paper figures (scripts 14, 15, make_paper_figures.py)
+
+Fig. 1 patterns at Θ = 0, π/2, π and the K triplet; Fig. 2 Γ–M–K–Γ bands (O(R) model at k_cR = 0.01 and nonlinear
+χ = 0.5 equilibria at Θ = 0 and 0.39); Fig. 3 K gaps vs Θ; Fig. 4 template layout and wall modes.
+Nonlinear bands (χ = 0.5, N = 18): the template pins the two Goldstone phonons at Γ to ω² = 0.052 and opens a gap
+of 0.011 between the lower and upper pattern triplets along the path. The upper Dirac gap at K (0.219–0.257 at
+Θ = 0.39) is a local gap: the next band comes down to 0.192 at Γ, so wall modes rely on k_y conservation
+(K and Γ project to different k_y for a wall along y), as for the tilted projected gap of the O(R) model.
