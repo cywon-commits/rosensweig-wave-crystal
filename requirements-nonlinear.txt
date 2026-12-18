@@ -1,0 +1,3 @@
+# Paper I solver for scripts 09-11 and tests/test_nonlinear.py (pinned; branch static-solver-elasticity).
+# Editable install so that its data/ and scripts/ (hex_elastic.json, kpoint_theory_*.json, kpoint_dirac.py) are found.
+-e git+https://github.com/cywon-commits/rosensweig-lattice-dynamics.git@7da4186#egg=rosensweig-ld
