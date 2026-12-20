@@ -128,3 +128,14 @@ Nonlinear bands (χ = 0.5, N = 18): the template pins the two Goldstone phonons 
 of 0.011 between the lower and upper pattern triplets along the path. The upper Dirac gap at K (0.219–0.257 at
 Θ = 0.39) is a local gap: the next band comes down to 0.192 at Γ, so wall modes rely on k_y conservation
 (K and Γ project to different k_y for a wall along y), as for the tilted projected gap of the O(R) model.
+
+### k_y-projected gap of the nonlinear bands (script 16, make_fig_projected.py)
+
+Wall along y (normal along G₁), χ = 0.5, N = 18, k_x sampled at 21 points in [0, k_c/2]; `data/projected_gap_summary.csv`.
+At Θ = 0.39 the upper Dirac gap at K is 0.038 locally (0.219–0.257), but band 5 comes down to 0.219 at k_x = 0 on
+the same k_y line, so the projected gap is −0.0004 at q_y = 0. It is tilted: −0.006 at q_y = −0.06, +0.004, +0.009,
++0.014 at q_y = +0.02, +0.04, +0.06 (mirror image in the K′ valley). At Θ = 0.24 and Θ = 0 it is closed at q_y = 0
+(−0.012, −0.011). The lower Dirac gap is closed everywhere (−0.010 to −0.022). Open projected gaps at Θ = 0.39,
+q_y = 0: bands 2|3 +0.007, 3|4 +0.035, 5|6 +0.014. So at this amplitude a wall mode is a true bound state only in the
+lower part of the Dirac gap at q_y > 0; elsewhere it overlaps the k_x ≈ 0 continuum of band 5 (momentum mismatch
+k_c/2) and can leak. A nonlinear wall supercell would be needed for the leakage rate.
