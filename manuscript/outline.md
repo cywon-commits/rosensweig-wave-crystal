@@ -10,8 +10,9 @@ K1. We show that the triad phase Theta of a hexagonal Rosensweig pattern is a Di
 surface waves that ride on the pattern: a weak magnetic template that sets Theta opens the Dirac point at K by
 2 sqrt(3) t sin(Theta/3), and a wall between +Theta and -Theta carries one valley-locked mode per valley. On
 nonlinear equilibria we find the mass 2.4 times larger than this leading-order law and the wall mode bound on part
-of the gap and elsewhere a resonance whose radiative width is a few percent of the gap, so that its lifetime is set
-by viscosity.
+of the gap and elsewhere a resonance whose radiative width is below a tenth of the gap for a step wall and
+exponentially smaller for a smooth one, so that its lifetime is set by viscosity unless the wall is sharper than
+the pattern wavelength. (Second sentence revised and confirmed by the author on 2026-12-23.)
 
 Sentence 1 is proved at leading order in the amplitude (verb "show"); sentence 2 is numerically checked at
 chi = 0.5 (verb "find"), the radiative width within the envelope treatment.
@@ -66,7 +67,7 @@ at 0.39), so xi = v/m is 16.9 and 12.0 (1/k_c) at Theta = 0.24 and 0.39, not 13.
 `nonlinear_dirac_chi0.5_N18.csv`, which uses the Theta = 0 velocity. "xi three to four times shorter than O(R)"
 becomes about two times. Q_top is not affected.
 
-## W2. Point for the author before W3 (2026-12-23)
+## W2. Point raised before W3 (2026-12-23; wording accepted by the author, now in K1)
 
 The last clause of K1, "so that its lifetime is set by viscosity", holds for eta of a few mPa s (Q_top about 1-2)
 and for any wall smoothed over a pattern wavelength or more. For a step wall in a fluid of 1 mPa s the two losses

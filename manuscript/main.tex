@@ -1,0 +1,698 @@
+% Paper II: the triad phase of a Rosensweig pattern as a Dirac mass for surface waves
+% Draft stage W3 (model, methods, results; Secs. II-VIII and appendixes). Abstract, Introduction,
+% Discussion and Conclusion are placeholders for stage W4. Decisions and open items: outline.md, CHANGES.md.
+\documentclass[aps,pre,reprint,superscriptaddress,amsmath,amssymb,floatfix,longbibliography]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{hyperref}
+
+\newcommand{\kc}{k_c}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Th}{\Theta}
+\newcommand{\lam}{\lambda}
+\newcommand{\todo}[1]{\textbf{[#1]}}
+
+\begin{document}
+
+\title{Triad phase of a Rosensweig pattern as a Dirac mass for surface waves}   % provisional, fixed in W4
+
+\author{Changyeon Won}   % author list and order to be confirmed
+\email{cywon@khu.ac.kr}
+\affiliation{Department of Physics, Kyung Hee University, Seoul, Republic of Korea}
+
+\date{\today}
+
+\begin{abstract}
+\todo{W4. Key sentence (confirmed 2026-12-23): We show that the triad phase $\Theta$ of a
+hexagonal Rosensweig pattern is a Dirac mass for the surface waves that ride on the pattern: a
+weak magnetic template that sets $\Theta$ opens the Dirac point at $K$ by
+$2\sqrt3\,t\sin(\Theta/3)$, and a wall between $+\Theta$ and $-\Theta$ carries one valley-locked
+mode per valley. On nonlinear equilibria we find the mass 2.4 times larger than this
+leading-order law and the wall mode bound on part of the gap and elsewhere a resonance whose
+radiative width is below a tenth of the gap for a step wall and exponentially smaller for a
+smooth one, so that its lifetime is set by viscosity unless the wall is sharper than the pattern
+wavelength.}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+\todo{W4. Broad question; why a self-organized pattern is a clean system; what is known (Dirac
+points and valley modes in fabricated wave crystals, triangle patterns and the phase $\Theta$ in
+pattern formation, Paper I) and what is open; the answer; organization.}
+
+\section{Model and symmetries}
+\label{sec:model}
+
+\subsection{Surface dynamics on a static pattern}
+
+We consider the system of the companion paper~\cite{paperI}: an inviscid, incompressible
+ferrofluid of density $\rho$ and surface tension $\sigma$ fills the half space below the surface
+$z=\zeta(\bm x,t)$, $\bm x=(x,y)$, in a uniform vertical magnetic field. The magnetization is
+linear with relative permeability $\mu_r=1+\chi$. The surface elevation $\zeta$ and the velocity
+potential at the surface, $\psi$, are canonically conjugate~\cite{zakharov1968}, with the
+Hamiltonian
+\begin{equation}
+H=\frac{\rho}{2}\int d^2x\,\psi\,G(\zeta)\,\psi+U[\zeta],
+\label{eq:H}
+\end{equation}
+where $G(\zeta)$ is the Dirichlet-to-Neumann operator of the fluid domain~\cite{craig1993} and
+$U$ is the sum of the gravitational, capillary, and magnetostatic energies. For a flat surface
+the Fourier modes decouple, $\rho\,\partial_t^2\zeta_{\bm k}=-k\,L(k)\,\zeta_{\bm k}$, with
+\begin{equation}
+L(k)=\rho g+\sigma k^2-A_m k ,
+\label{eq:flat}
+\end{equation}
+the dispersion relation of Cowley and Rosensweig~\cite{cowley1967}. The magnetic coefficient
+$A_m=\mu_0\mu_rM^2/(\mu_r+1)$ grows with the square of the applied field. The surface becomes
+unstable at the wave number $\kc=\sqrt{\rho g/\sigma}$ when $A_m=2\sqrt{\rho g\sigma}$. We write
+$A_m=2\sqrt{\rho g\sigma}\,(1+\eps)$ and use units in which $\rho=g=\sigma=1$, so that $\kc=1$
+and squared frequencies are in units of $g\kc$. The strength of the magnetic nonlinearity is
+measured by
+\begin{equation}
+\beta=\frac{\mu_r-1}{\mu_r+1}.
+\end{equation}
+
+A static pattern $\zeta_0(\bm x)$ with $\psi=0$ is an extremum of $U$. Small oscillations about
+it obey
+\begin{equation}
+\omega^2\,\delta\zeta=\rho^{-1}G(\zeta_0)\,U''[\zeta_0]\,\delta\zeta ,
+\label{eq:bloch}
+\end{equation}
+where $U''$ is the second variation of the energy. Both operators have the periodicity of the
+pattern, so the eigenmodes are Bloch waves. Because $G$ is positive, the spectrum is that of the
+Hermitian operator
+\begin{equation}
+A=\rho^{-1}G^{1/2}\,U''\,G^{1/2},
+\label{eq:A}
+\end{equation}
+and $\omega^2$ is real. We write $\lam=\omega^2$ for its eigenvalues. Equation~\eqref{eq:bloch}
+is a wave equation in a periodic medium that the fluid has built for itself: the pattern enters
+through the kinetic operator $G(\zeta_0)$, which is the same for any liquid, and through the
+magnetic part of $U''$, which is proportional to $\beta$.
+
+\subsection{The hexagonal pattern and its triad phase}
+
+Slightly above $\eps=0$ the layer has static solutions that at leading order are a sum of three
+critical waves,
+\begin{equation}
+\zeta_0(\bm x)=\sum_{j=1}^{3}2R\cos(\bm G_j\!\cdot\!\bm x+\theta_j),\qquad
+\bm G_1+\bm G_2+\bm G_3=0,
+\label{eq:zeta0}
+\end{equation}
+with $|\bm G_j|=k$ close to $\kc$. A translation of the pattern by $\bm u$ changes the phases by
+$\bm G_j\!\cdot\!\bm u$ and leaves their sum,
+\begin{equation}
+\Th=\theta_1+\theta_2+\theta_3 ,
+\end{equation}
+unchanged. The triad phase $\Th$ is therefore the one phase of the pattern that is a property of
+its shape. For $\Th=0$ the pattern is the lattice of spikes, for $\Th=\pi$ the lattice of pits,
+and in between the up-down asymmetric hexagons deform into triangles
+[Figs.~\ref{fig:patterns}(a)--\ref{fig:patterns}(c)]. This one-parameter family was written down
+by Cowley and Rosensweig~\cite{cowley1967} and is known from the amplitude equations of
+hexagonal patterns~\cite{TODO-hoyle2000}. The cubic term of the energy,
+$-2\gamma R^3\cos\Th$ per area with $\gamma=3\beta(1+\eps)$, selects $\Th=0$ in a ferrofluid; the
+frequency of the mode that changes $\Th$ is given in Ref.~\cite{paperI}.
+
+In real space, $\Th$ measures the difference between the two hollows of the unit cell. The
+points with $\bm G_j\!\cdot\!\bm x=\pm2\pi/3$ for all $j$ have the heights
+$6R\cos[(2\pi\pm\Th)/3]$. For $\Th>0$ the deeper hollow is the one displaced from a spike along
+$+\bm G_j$. We use this to name the walls of Sec.~\ref{sec:walls}.
+
+\begin{figure*}
+\includegraphics[width=0.95\textwidth]{fig1_patterns_bz.png}
+\caption{\label{fig:patterns}The triad phase $\Th$ turns the lattice of spikes into triangles
+and into the lattice of pits, and it threads the triangle that three Bragg-coupled waves form at
+$K$. (a)--(c) Pattern $\zeta_0$ of Eq.~\eqref{eq:zeta0} for $\Th=0$, $\pi/2$, and $\pi$, with a
+unit cell. (d) Reciprocal vectors $\bm G_j$, the first Brillouin zone, and the three plane
+waves of equal length $\kappa=\kc/\sqrt3$ that meet at $K$ (arrows).}
+\end{figure*}
+
+\subsection{Symmetries}
+
+The spike lattice has the point group $C_{6v}$. Under its operations $\Th$ transforms as the
+one-dimensional representation that is odd under the rotation $C_2$ and under the three mirrors
+through the lines $\Gamma$-$K$, and even under the three mirrors through $\Gamma$-$M$, which
+contain a $\bm G_j$. A pattern with $\Th\neq0,\pi$ therefore has the point group $C_{3v}$ of the
+mirrors through $\Gamma$-$M$. Table~\ref{tab:sym} collects the consequences that we use.
+
+At the corner $K$ of the Brillouin zone three plane waves of equal length
+$\kappa=\kc/\sqrt3$ are coupled by the first-shell vectors $\bm G_j$
+[Fig.~\ref{fig:patterns}(d)]. For $\Th=0$ or $\pi$ the little group of $K$ is $C_{3v}$, and the
+three waves decompose into $A_1\oplus E$. The doublet $E$ is a Dirac point. The mirrors of this
+little group are those through $\Gamma$-$K$, under which $\Th$ is odd. A nonzero $\Th$ removes
+them, reduces the little group to $C_3$, and splits the doublet. No other deformation of the
+pattern does this at linear order: a strain that preserves $C_2$ times time reversal moves the
+Dirac point but does not open it. In the language of graphene, $\Th$ is the sublattice mass,
+and it is carried by one phase of the pattern.
+
+\begin{table}[t]
+\caption{\label{tab:sym}Symmetries and their consequences. $T$ is time reversal; $M_x$ and
+$M_y$ are the mirrors normal to and containing $\bm G_1$, for a wall normal to $\bm G_1$.}
+\begin{ruledtabular}
+\begin{tabular}{p{0.34\columnwidth}p{0.60\columnwidth}}
+Symmetry & Consequence \\ \hline
+$C_{3v}$ at $K$ ($\Th=0,\pi$) & Triplet $=A_1\oplus E$; $E$ is a Dirac point \\
+$C_2$: $\Th\to-\Th$, $K\leftrightarrow K'$ & $\Th\neq0,\pi$ lowers $C_{6v}$ to $C_{3v}$ and opens the Dirac point \\
+$T$: $\bm k\to-\bm k$ & Valley Chern numbers $C_{K'}=-C_K$ \\
+$C_2T$ & Same spectrum at each $\bm k$ in the $+\Th$ and $-\Th$ domains \\
+Translations along the wall & $k_y$ conserved; $K$ and $K'$ project to $k_y=\pm\kappa/2$ and do not mix \\
+$M_x$ with $\Th\to-\Th$ & Wall mode is an $M_x$ eigenstate; its eigenvalue is its chirality \\
+$M_yT$ in the bulk & Band edges at fixed $k_y$ lie at $k_x=0$ and $\kc/2$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Dirac mass at leading order}
+\label{sec:mass}
+
+\subsection{Three waves at $K$}
+
+To first order in $R$ the operators of Eq.~\eqref{eq:bloch} couple plane waves that differ by a
+first-shell vector. At $K$ the three waves $\bm K_a$ of length $\kappa$ are degenerate at
+$\lam_0=\kappa L(\kappa)$ and coupled to one another, and the eigenvalue problem restricted to
+them is
+\begin{equation}
+\lam\,c_a=\lam_0\,c_a-t\sum_{b\neq a}e^{i\theta_{ab}}c_b ,
+\label{eq:three}
+\end{equation}
+where $\theta_{ab}=-\theta_{ba}$ is the phase $\pm\theta_j$ of the pattern wave that connects $b$
+to $a$. The coupling is
+\begin{equation}
+t=R\Big[\tfrac32\kappa^2L(\kappa)+\beta A_m\big(2\sqrt3-\tfrac32\big)\kappa^3\Big].
+\label{eq:t}
+\end{equation}
+Its first term comes from the kinetic operator: it is the first-order change of $G$ on a
+corrugated surface and contains no property of the field except through $L$. The second term is
+the magnetic cubic vertex. The phases $\theta_{ab}$ can be changed by a translation, but their
+sum around the loop of the three waves cannot: it is $\Th$. The eigenvalues are
+\begin{equation}
+\lam_n=\lam_0-2t\cos\frac{\Th+2\pi n}{3},\qquad n=0,1,2,
+\label{eq:levels}
+\end{equation}
+which are the levels of a particle on a ring of three sites threaded by the flux $\Th$. The two
+gaps between consecutive levels are
+\begin{equation}
+\Delta_{\rm up}=2\sqrt3\,t\sin\frac{\Th}{3},\qquad
+\Delta_{\rm low}=2\sqrt3\,t\sin\frac{\pi-\Th}{3},
+\label{eq:gaps}
+\end{equation}
+for $0\le\Th\le\pi$. At $\Th=0$ the upper two levels form the Dirac point, and the triad phase
+opens it linearly, $\Delta_{\rm up}\simeq(2/\sqrt3)\,t\,\Th$. At $\Th=\pi$ the Dirac point has
+moved to the lower pair. We call $m=\Delta_{\rm up}/2$ the Dirac mass; it is measured in
+$\omega^2$.
+
+Three properties of Eqs.~\eqref{eq:t} and \eqref{eq:gaps} carry over to what follows. First,
+the gap is proportional to the pattern amplitude, in contrast to the sound speeds of the same
+crystal, from which the amplitude cancels~\cite{paperI}. Second, for $\beta\to0$ the relative
+gap $\Delta_{\rm up}/\lam_0=3\,\kc R\sin(\Th/3)$ is a geometric quantity,
+independent of the field and of the liquid: any hexagonal corrugation of a liquid surface
+gives it. Third, the magnetic term dominates in a ferrofluid: at $\eps=0$ the kinetic share of
+$t$ is $0.37$, $0.26$, and $0.19$ for $\mu_r=1.5$, $2$, and $3$.
+
+Figure~\ref{fig:bands}(a)--\ref{fig:bands}(c) shows the bands of the full first-order problem,
+with all plane waves up to $|\bm k|=1.8\kc$, for $\Th=0$ and $\pi/2$, and
+Fig.~\ref{fig:gaps}(a) compares its gaps at $K$ with Eq.~\eqref{eq:gaps}. The numerical gaps
+approach both laws as $R\to0$, and the two lower levels are degenerate to machine precision at
+$\Th=\pi$. The deviation at finite amplitude is linear in $R$ with a slope proportional to
+$\beta$ (about $95\beta\,\kc R$ in relative terms); it is the second-order effect of the
+magnetic vertex and has opposite signs for the two gaps, so that the relation
+$\Delta_{\rm low}(\Th)=\Delta_{\rm up}(\pi-\Th)$, which holds at first order because
+$\zeta_0\to-\zeta_0$ is then equivalent to $\Th\to\Th+\pi$, is lost at the next order.
+
+\begin{figure*}
+\includegraphics[width=0.9\textwidth]{fig2_bands.png}
+\caption{\label{fig:bands}The triad phase opens the Dirac point at $K$, at leading order and on
+nonlinear equilibria. (a),(b) Bands of the first-order plane-wave problem along
+$\Gamma$-$M$-$K$-$\Gamma$ for $\kc R=0.01$, $\mu_r=2$, $\eps=0$, at $\Th=0$ and $\Th=\pi/2$;
+(c) the boxed region, with the gap of Eq.~\eqref{eq:gaps}. (d),(e) Bands of nonlinear
+template-driven hexagons for $\chi=0.5$ at the critical field, at $\Th=0$ (no template) and
+$\Th=0.39$; (f) the neighborhood of $K$. Points: Bloch eigenvalues on an $18\times18$ grid;
+lines join them in order of the eigenvalue. The template pins the two phonon branches at
+$\Gamma$.}
+\end{figure*}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{fig3_gap_theta.png}
+\caption{\label{fig:gaps}The gaps at $K$ follow the flux law at small amplitude, and nonlinear
+equilibria exceed it. (a) Gaps of the first-order plane-wave problem in units of $2\sqrt3\,t$
+for three amplitudes (symbols) and Eq.~\eqref{eq:gaps} (lines); $\mu_r=2$, $\eps=0$. (b) Upper
+gap of nonlinear template-driven hexagons divided by Eq.~\eqref{eq:gaps} evaluated at the
+measured amplitude, for $\chi=0.5$ and $\chi=1$; $18\times18$ grid. No error bars: deterministic
+eigenvalues.}
+\end{figure}
+
+\subsection{Valley Chern numbers}
+
+Away from $K$ the three waves disperse, $\lam_0\to\lam_0+c\,\hat{\bm K}_a\!\cdot\!\bm q$ with
+$c=d(kL)/dk$ at $\kappa$, and each of the three bands of Eq.~\eqref{eq:three} carries a Berry
+curvature concentrated within $|\bm q|\sim t/|c|$ of $K$. Its integral over the valley is
+\begin{equation}
+C_{\rm low}=\frac{\Th}{2\pi},\quad
+C_{\rm mid}=\frac{{\rm sgn}\,\Th}{2}-\frac{\Th}{\pi},\quad
+C_{\rm top}=-\frac{{\rm sgn}\,\Th}{2}+\frac{\Th}{2\pi},
+\label{eq:chern}
+\end{equation}
+for $-\pi<\Th<\pi$, and $C_{K'}=-C_K$ by time reversal. The derivation follows a band around a
+large circle in $\bm q$: far from $K$ each band is one bare plane wave, and where two of them
+cross, the band passes to the next wave and collects the phase of the coupling. The lowest,
+middle, and top bands wind around the triangle of the three waves $+1$, $-2$, and $+1$ times,
+so that their Berry phases are these multiples of $\Th$; the constants follow from the Dirac
+limit $\Th\to0$. Equation~\eqref{eq:chern} separates two contributions. The half-integer is the
+Berry flux of the massive Dirac point, and the part linear in $\Th$ is the Aharonov-Bohm phase
+that the flux through the triangle leaves at $|\bm q|\gg t/|c|$. Numerical integration of the
+three-wave model reproduces Eq.~\eqref{eq:chern} within $0.003$ for 39 values of $\Th$, and the
+full first-order problem converges to it as $R\to0$.
+
+The valley Chern number is therefore not quantized, and its difference between a $+\Th$ and a
+$-\Th$ domain, $1-|\Th|/\pi$ for the gap above the middle band, is not an integer. The number of
+modes on a wall between the two domains is nevertheless one per valley
+(Sec.~\ref{sec:walls}), because it is fixed by the sign change of the Dirac mass and not by the
+total flux.
+
+\section{Setting the triad phase with a template}
+\label{sec:template}
+
+A uniform field selects $\Th=0$. To set another value we add to the surface a weak static
+pressure with the periodicity of the pattern,
+\begin{equation}
+p_h(\bm x)=H\sum_{j}\cos\big(\bm G_j\!\cdot\!\bm x+\tfrac13\Th_h\big),
+\label{eq:template}
+\end{equation}
+as a spatially modulated part of the applied field would produce. The template has its own
+triad phase $\Th_h$, and for $\Th_h\neq0,\pi$ it has the symmetry $C_{3v}$ of the pattern that
+it is meant to induce. In the energy of the three amplitudes $R_je^{i\theta_j}$ the template
+is a linear force, $-H\sum_jR_j\cos(\theta_j-\Th_h/3)$ per area. It pins the two translations,
+and it competes with the cubic energy $-2\gamma R_1R_2R_3\cos\Th$ for the triad phase. At equal
+amplitudes the minimum is at $\theta_j=\Th/3$ with
+\begin{equation}
+2\gamma R^2\sin\Th=H\sin\frac{\Th_h-\Th}{3}.
+\label{eq:theta}
+\end{equation}
+The response of the amplitude is of order $H$ and does not enter. Minimization over all six
+variables agrees with Eq.~\eqref{eq:theta} to five digits for
+$H=10^{-5}$--$3\times10^{-2}$.
+
+For a weak template, $\Th\simeq H\sin(\Th_h/3)/(2\gamma R^2)$: the susceptibility of the triad
+phase is the inverse stiffness of the mode that changes it. Combined with
+Eqs.~\eqref{eq:t} and \eqref{eq:gaps}, the gap is
+\begin{equation}
+\Delta_{\rm up}\simeq\frac{t}{R}\,\frac{H\sin(\Th_h/3)}{3\sqrt3\,\beta(1+\eps)\,R}
+\qquad(H\ll2\gamma R^2).
+\label{eq:gapH}
+\end{equation}
+The same template opens a larger gap in a smaller pattern, because the restoring energy falls
+as $R^3$ while the coupling falls as $R$. This growth ends when $\Th$ saturates at $\Th_h$. At
+fixed $H$ the gap depends on the amplitude through $s=H/(2\gamma R^2)$ alone, up to the factor
+$\sqrt H$, and for $\Th_h=\pi/2$ it is largest at $s=3.3$, where $\Th=0.55\,\Th_h$. The largest
+gap grows as $\sqrt H$, and since $t/R=0.089+0.756\beta$ at $\eps=0$ it scales as
+$(t/R)/\sqrt\beta$: a weakly magnetic fluid has a soft triad phase and keeps the kinetic part of
+the coupling.
+
+\section{Methods}
+\label{sec:methods}
+
+We use two levels of calculation. The first is the plane-wave problem of Eq.~\eqref{eq:bloch}
+with the operators expanded to first order in $\zeta_0$, the Craig-Sulem term of
+$G$~\cite{craig1993} and the cubic magnetic energy of Ref.~\cite{paperI}. It contains all plane
+waves with $|\bm k|<1.8\kc$ and reproduces Eq.~\eqref{eq:gaps} as $R\to0$
+[Fig.~\ref{fig:gaps}(a)]. Walls are treated in supercells of 24 to 40 lattice periods that
+contain two walls, with the phase profile
+$\Th(x)=\Th_0\tanh[(x-x_A)/w]\tanh[(x_B-x)/w]$ and $\theta_j=\Th(x)/3$. The frequencies of the
+wall states agree between the three supercell sizes within $1.2\%$ of the gap.
+
+The second level is the full problem. Static hexagons with $\Th\neq0$ are computed with the
+magnetostatic free-surface solver of Ref.~\cite{paperI} (collocation in a unit cell, Laplace's
+equation in the fluid and above it), to which the pressure of Eq.~\eqref{eq:template} with
+$\Th_h=\pi/2$ is added. The solution is continued in $H$ from the hexagon of the uniform field
+at the critical field and at the wave number of the stress-free lattice, in the sector that is
+invariant under $C_{3v}$. The Bloch problem on these states is the exact linearization of the
+discretized equations, in the Hermitian form of Eq.~\eqref{eq:A}. We computed
+$\chi=0.5$ and $\chi=1$ with templates up to $H=0.06$, for which $\Th$ reaches $0.67$ and
+$0.89$, on grids of $18\times18$ and $24\times24$ points per cell; the Dirac masses agree
+between the two grids to three digits. Levels at $K$ are labeled by the eigenvalue of the
+rotation $C_3$ about the center of the template, which follows the members of a doublet
+through level crossings. The projected bands and the radiative widths of
+Sec.~\ref{sec:walls} were computed for $\chi=0.5$ on the $18\times18$ grid only. No nonlinear
+wall was computed: the results on walls at finite amplitude combine bulk operators of the
+$+\Th$ and $-\Th$ states with the envelope theory of Sec.~\ref{sec:walls}.
+
+The numerical codes were written with the assistance of an AI model (Claude, Anthropic); the
+checks listed here and in Appendix~\ref{app:numerics} were run for every result.
+\todo{Wording of the AI statement to be confirmed against the APS policy before submission.}
+
+\section{Nonlinear crystal}
+\label{sec:nonlinear}
+
+\subsection{Triad phase and bands}
+
+In the full problem the triad phase responds to the template as Eq.~\eqref{eq:theta} predicts,
+with a larger slope: for small $H$, $\Th$ is $1.13$ ($\chi=0.5$) and $1.43$ ($\chi=1$) times
+the value of Eq.~\eqref{eq:theta} at the measured amplitude. This corresponds to an effective
+cubic coefficient of $0.53$ and $0.70$ in place of $3\beta=0.60$ and $1$: at the amplitude of
+real spikes, $\kc R=0.08$ and $0.16$, the quartic terms have reduced the stiffness of the triad
+phase. The template also raises the amplitude, by a factor of $2.2$ and $2.7$ at the largest
+$H$ (Table~\ref{tab:states}).
+
+Figure~\ref{fig:bands}(d)--\ref{fig:bands}(f) shows the bands for $\chi=0.5$. Without the
+template the crystal has the two phonon branches of Ref.~\cite{paperI}. The template breaks
+the translation symmetry and pins them, at $\lam=0.052$ at $\Gamma$ for $H=0.017$, and it
+separates the three lower from the three upper pattern bands along the path. The Dirac point
+of the upper group opens. The lower group is rearranged as well, but its Dirac gap is closed
+in projection (Sec.~\ref{sec:walls}) and we do not consider it further.
+
+\subsection{The mass exceeds the leading-order law}
+
+The splitting of the upper doublet is linear in $\Th$ with the slope $0.0565$ for
+$\chi=0.5$ and $0.155$ for $\chi=1$, the same on both grids. Equation~\eqref{eq:gaps} with the
+coupling of Eq.~\eqref{eq:t} at the measured amplitude gives $0.0236$ and $0.0638$. The mass
+is $2.4$ times larger at small $\Th$ [Fig.~\ref{fig:gaps}(b)], and the ratio falls at larger
+$\Th$, below one for $\chi=1$ at $\Th\approx0.7$.
+
+The reason is that at finite amplitude the triplet at $K$ is not alone. The six pattern bands
+at $K$ derive from two triplets, $a$ of length $\kappa$ and $b$ of length $2\kappa$, and the
+second one lies close to the critical circle, where the surface is soft. We reduce the
+operators of the $\Th\neq0$ state exactly to these six waves (Appendix~\ref{app:six}). The
+reduced operator has bonds within the triplets, $s_a$ and $s_b$, and between them, $c_\pm$
+and $c'$. Each bond is a sum of paths through the eliminated waves, and a path that transfers
+the momentum $n_1\bm G_1+n_2\bm G_2+n_3\bm G_3$ carries the phase $\sum_jn_j\theta_j$. With
+$\theta_j=\Th/3$ this is $w\Th/3$, where the winding $w=\sum_jn_j$ is fixed modulo 3 by the
+momentum transfer. The antiunitary symmetry of a mirror through $\Gamma$-$M$ times time
+reversal keeps $c'$ real. The mass is thus a sum over bonds of windings weighted by the
+magnitudes of the paths, and Eq.~\eqref{eq:gaps} is its first term, the single path $w=1$ of
+$s_a$.
+
+Table~\ref{tab:winding} lists the phases of the bonds and their contributions to the
+splitting. The exact reduction reproduces the splitting of the full bands. For $\chi=0.5$ the
+bond within the first triplet contributes $0.023$, the value of the leading-order law, and the
+bonds between the triplets add $0.029$: the mass is larger because the second triplet mixes
+into the doublet with a phase of the same sign. For $\chi=0.5$ this can be followed
+analytically: the second-order operators of the $\Th=0$ crystal, re-phased by the winding rule,
+give $0.0584$--$0.0590$ against $0.0586$ for the exact reduction at $\Th=0.019$. For $\chi=1$
+the expansion in the amplitude fails already for the levels at $\Th=0$, and the decomposition
+of Table~\ref{tab:winding} is numerical only.
+
+\begin{table}[t]
+\caption{\label{tab:winding}The Dirac mass as a sum of windings. Phases of the bonds of the
+six-wave reduction at $K$, per unit $\Th$, for the upper doublet, and contributions of the
+bonds to the splitting per unit $\Th$. The lowest-order phases are those of a single path.
+$18\times18$ grid.}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+ & $s_a$ & $s_b$ & $c_\pm$ & $c'$ \\ \hline
+Windings $w$ & $1,-2$ & $2,-1$ & $1,-2$ & $0,\pm3$ \\
+\multicolumn{5}{l}{Phase per unit $\Th$} \\
+\quad lowest order & $1/3$ & $-2/3$ & $1/3$ & 0 \\
+\quad $\chi=0.5$ & $0.52$ & $-0.30$ & $0.47$ & 0 \\
+\quad $\chi=1$ & $0.83$ & $0.05$ & $0.57$ & 0 \\
+\multicolumn{5}{l}{Splitting per unit $\Th$} \\
+\quad $\chi=0.5$ & $0.023$ & $0.005$ & $0.029$ & 0 \\
+\quad $\chi=1$ & $0.042$ & $0.043$ & $0.069$ & 0 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The Dirac velocity $v=d\lam/dq$ of the doublet grows with the amplitude, from $0.134$ without
+the template to $0.226$ at $\Th=0.39$ for $\chi=0.5$ (Table~\ref{tab:states}); the first-order
+value is $|c|/2=0.155$. The Berry flux of the split bands within $|\bm q|\le0.05\kc$ of $K$ is
+$+0.084$ and $-0.050$ at $\Th=0.24$, against $\pm0.083$ for a massive Dirac point with the
+measured $m$ and $v$.
+
+\section{Walls of the triad phase}
+\label{sec:walls}
+
+\subsection{One mode per valley}
+
+Consider a wall along $y$ across which $\Th$ changes sign. Near $K$ the two bands of the
+doublet obey
+\begin{equation}
+\big[v(-i\partial_x\sigma_x+q_y\sigma_y)+m(x)\,\sigma_z\big]\psi=(\lam-\lam_D)\,\psi ,
+\label{eq:dirac}
+\end{equation}
+with $m(x)$ proportional to $\Th(x)$ and $\lam_D$ the center of the gap. It has the bound
+solution of Jackiw and Rebbi~\cite{TODO-jackiw1976},
+\begin{gather}
+\psi\propto\exp\!\Big[-\frac1v\int_0^x\!m(x')\,dx'\Big]\chi,\qquad
+\sigma_y\chi=s\,\chi,\nonumber\\
+\lam=\lam_D+s\,v\,q_y ,
+\label{eq:jr}
+\end{gather}
+where $s={\rm sgn}\,m(+\infty)$. The mode decays over $\xi=v/m$ on either side of a sharp
+wall, crosses the gap once, and has opposite directions on the two walls of opposite $s$. At
+$K'$ the directions are reversed by time reversal: the valley is locked to the direction of
+propagation.
+
+The symmetry of the wall sharpens these statements (Table~\ref{tab:sym}). For a wall normal to
+a $\bm G_j$, the valleys project to different $k_y$ and are not mixed by any perturbation that
+is uniform along the wall. For a wall normal to a line $\Gamma$-$K$ they project to the same
+wave number, and the wall does not separate them. In the first geometry the wall is invariant
+under the mirror $M_x$ combined with $\Th\to-\Th$, which acts on the doublet as
+$\sigma_y\otimes(x\to-x)$; the wall mode is its eigenstate with the eigenvalue $s$. The two
+walls, across which $\Th$ increases or decreases along $+\bm G_j$, are not related by any
+symmetry. By the remark at the end of Sec.~\ref{sec:model}, they are the walls whose deeper
+hollows point away from the wall on both sides and toward it.
+
+Figure~\ref{fig:walls} shows the walls in the first-order plane-wave problem for
+$\Th_0=\pi/2$. Each wall carries one mode per valley that crosses the gap, in opposite
+directions on the two walls, and the decay length of the mode agrees with $v/m$ (40 against
+43 in units of $1/\kc$; 52.5 against 52.3 in the three-wave envelope model). One wall carries
+in addition a branch that follows the lower band edge and does not cross the gap. The gap of
+the projected bands is tilted in $q_y$, so that the modes must be counted by their flow
+relative to the band edges. Walls through $\Th=\pi$ carry no mode in the upper gap.
+
+A template sets the walls. The energy of a gradient of the phases is
+$\tfrac12L''R^2(\hat{\bm G}_j\!\cdot\!\nabla\theta_j)^2$ per wave~\cite{paperI}. When the
+translations are pinned, as under a template, a wall of $\Th$ has a width of a few $1/\kc$
+($1.5$ to $4.5$ for $s=1$ to $30$ in a one-dimensional minimization of the amplitude
+equations at $\kc R=0.01$). This is shorter than $\xi$, both at that amplitude and at the amplitude
+of real spikes (Table~\ref{tab:states}), but not short compared with the inverse momentum
+mismatch $1/\Delta k$ of Sec.~\ref{sec:walls}\,C: such walls lie between the step and the smooth
+wall considered there.
+
+\begin{figure*}
+\includegraphics[width=0.85\textwidth]{fig4_wall_modes.png}
+\caption{\label{fig:walls}A wall where the triad phase changes sign carries one mode per
+valley, of width $v/m$. First-order plane-wave problem, $\kc R=0.01$, $\mu_r=2$, $\eps=0$,
+$\Th_0=\pi/2$, supercell of 32 [40 in (c),(d)] lattice periods with two walls. (a) High and low
+regions of a template pressure across wall $B$. (b) Spectrum near $K_y$: states with more than
+$60\%$ of their weight at wall $A$ (circles) and wall $B$ (triangles), other states in gray.
+(c) Profile of the circled mode, averaged over $y$, and the decay $e^{-2|x|/\xi}$ with
+$\xi=v/m$. (d) Its real part on the pattern (contours: spike tips).}
+\end{figure*}
+
+\subsection{The gap is local: bound segment and resonance}
+
+At the amplitude of real spikes the Dirac gap is a gap at $K$ only. Figure~\ref{fig:leak}(a)
+shows the bands of the nonlinear crystal at $\Th=0.39$ along $k_x$ at the $k_y$ of $K$. The
+upper Dirac band returns to the energy of the gap at $k_x=0$, half a period of $k_x$ away from
+$K$. This is forced in part by symmetry: a mirror through $\Gamma$-$M$ times time reversal
+maps $k_x\to-k_x$ at fixed $k_y$, so that the band edges lie at $k_x=0$ and $\kc/2$, and the
+continuum that is nearest in energy is the farthest in momentum. No symmetry forbids the
+coupling of the wall mode to it; $M_x$ only halves the number of final states.
+
+The edge of this continuum moves with $q_y$, as $0.219+0.175\,q_y$ at $\Th=0.39$, because
+its wave vector is not a symmetric point. The wall modes of Eq.~\eqref{eq:jr} move as
+$\lam_D\mp vq_y$ with $v=0.226$. On one of the two walls the mode moves against the edge and
+leaves the continuum: it is a bound state for $0.048<q_y<0.084$, the lowest fifth of the gap
+[Fig.~\ref{fig:leak}(b)]. With the sign of the mass computed from the nonlinear doublet, this
+is the wall across which $\Th$ increases along $+\bm G_1$. On the other wall the mode moves
+with the edge and stays in the continuum throughout the gap. Outside the bound segment the
+wall mode is a resonance.
+
+\begin{figure*}
+\includegraphics[width=0.85\textwidth]{fig5_bound_and_leakage.png}
+\caption{\label{fig:leak}The wall mode is bound on part of the gap of one wall and radiates
+weakly elsewhere. Nonlinear hexagons, $\chi=0.5$, $18\times18$ grid. (a) Bands along $k_x$ at
+$k_y=K_y$ for $\Th=0.39$ (red: the two bands of the Dirac doublet); the continuum at the energy
+of the gap center is $\Delta k\approx\kc/2$ away from $K$. (b) Ranges of the bands over $k_x$
+against $q_y$, and the wall modes of Eq.~\eqref{eq:jr} for the two walls, named by the change
+of $\Th$ along $+\bm G_1$; thick where the mode lies in the projected gap. (c) Radiative width
+at the gap center divided by the gap, for a step wall (filled circles: wall $-\to+$; open
+squares: wall $+\to-$) and for a wall of width $\xi$ (triangles; below the axis at the smallest
+$\Th$), from Eq.~\eqref{eq:width}; dotted: Eq.~\eqref{eq:sharp} with $r=0.9$. Red line: viscous
+width $1/Q_{\rm top}$ for $\rho=1324$~kg/m$^3$, $\sigma=0.059$~N/m, and a viscosity of
+1~mPa\,s.}
+\end{figure*}
+
+\subsection{Radiative width}
+
+To estimate the width of the resonance we write the Hermitian Bloch operator of a slowly
+varying pattern as $A_0+\Th(x)A_1$, with
+\begin{equation}
+A_0=\tfrac12\big[A(\Th_0)+A(-\Th_0)\big],\qquad
+A_1=\frac{A(\Th_0)-A(-\Th_0)}{2\Th_0},
+\end{equation}
+built from the operators of the two domains. The part $A_0$ has the Dirac point, and $A_1$ in
+the doublet is $\mu\sigma_z$ with $\mu=m/\Th_0$; this reproduces the gap of the full bands to
+$0.7\%$. Outside the doublet $A_1$ couples the wall mode $F(x)\,\chi$ to the Bloch state
+$u_c$ of the continuum at $k_x=k^*$. The cell-periodic product
+$u_c^*\,(A_1u_\chi)$ has harmonics $p_n$ in $x$, and the golden rule gives the full width in
+$\lam$,
+\begin{gather}
+\gamma_r=\frac{2\,\Th_0^2}{|\partial\lam_c/\partial k_x|}\,
+\Big|\sum_np_n\,T(\Delta k+n\kc)\Big|^2,\label{eq:width}\\
+T(k)=\int\!\frac{\Th(x)}{\Th_0}\,F(x)\,e^{-ikx}\,dx,\nonumber
+\end{gather}
+where $\Delta k=\kc/2-k^*$ and the factor 2 counts the two final states $\pm k^*$
+(Appendix~\ref{app:width}). The wall enters only through $T$, the Fourier transform of the
+profile of the mass times the envelope, at the momentum that the wall must supply. For a step
+of $\Th$, $F=\xi^{-1/2}e^{-|x|/\xi}$ and $|T|^2=4k^2\xi^3/(1+k^2\xi^2)^2$. Keeping the
+harmonic $n=0$ and writing $p_0=r\mu$, the width relative to the gap is, for $\Delta k\,\xi\gg1$,
+\begin{equation}
+\frac{\gamma_r}{2m}\simeq\frac{4\,r^2m^2}{\Delta k^2\,v\,|\partial\lam_c/\partial k_x|}.
+\label{eq:sharp}
+\end{equation}
+For a wall smoothed over the width $\xi$, $\Th=\Th_0\tanh(x/\xi)$,
+$|T|^2=\tfrac12\pi^2k^2\xi^3\,{\rm sech}^2(\pi k\xi/2)$, and the width is smaller by a factor
+of order $e^{-\pi\Delta k\,\xi}$.
+
+Equation~\eqref{eq:sharp} states the dependence. The only source of radiation is the
+discontinuity of the mass at the wall, so that the width is quadratic in the mass relative to
+the gap, and it is suppressed by the square of the momentum mismatch, which is the largest
+that the lattice allows. A wall that is smooth on the scale $1/\Delta k$, less than half the
+pattern wavelength, does not radiate.
+
+We evaluated Eq.~\eqref{eq:width} for five template-driven states of $\chi=0.5$
+[Fig.~\ref{fig:leak}(c), Table~\ref{tab:states}]. The coupling ratio of the harmonic $n=0$ is
+$r=0.9$ when $A_1$ acts at $K$ and $0.4$ when it acts at $k^*$; the two orderings agree within
+$2\%$ once all harmonics are summed, which we take as the measure of the envelope
+approximation for a step. For the wall with the bound segment the width of a step wall grows
+from $0.6\%$ of the gap at $\Th=0.14$ to $9\%$ at $\Th=0.48$, and Eq.~\eqref{eq:sharp} with
+$r=0.9$ reproduces it within $10\%$ for $\Th\ge0.31$. Along the template branch the amplitude
+and with it $v$ grow together with $\Th$, so that the width rises faster than $\Th^2$ at small
+$\Th$ and more slowly at large $\Th$. For the other wall it is between $0.1\%$ and $9\%$. For a
+wall of width $\xi$ it is below $10^{-4}$ of the gap for all five states.
+
+\begin{table*}[t]
+\caption{\label{tab:states}Template-driven hexagons for $\chi=0.5$ at the critical field
+($18\times18$ grid). $R/R_0$: amplitude relative to the state without template
+($\kc R_0=0.084$); $m$, $v$: Dirac mass and velocity in units of $g\kc$ and $g$; $\xi=v/m$.
+Radiative widths $\gamma_r$ at the gap center, in units of the gap $2m$, from
+Eq.~\eqref{eq:width}: for a step of $\Th$ on the two walls (mean of the two operator orderings;
+range of the orderings for the wall $+\to-$) and for a wall of width $\xi$ (range over walls
+and orderings). $Q_{\rm top}$ for $\rho=1324$~kg/m$^3$, $\sigma=0.059$~N/m, and 1~mPa\,s.}
+\begin{ruledtabular}
+\begin{tabular}{ccccccccccc}
+$\Th$ & $H$ & $R/R_0$ & Gap in $\omega^2$ & $m$ & $v$ & $\kc\xi$ &
+$\gamma_r/2m$, step, $-\to+$ & step, $+\to-$ & width $\xi$ & $Q_{\rm top}$ \\ \hline
+0.14 & 0.0030 & 1.18 & 0.1735--0.1832 & 0.0049 & 0.147 & 30.0 & 0.006 & 0.000--0.002 & $10^{-13}$--$10^{-12}$ & 2.2 \\
+0.24 & 0.0071 & 1.34 & 0.1891--0.2093 & 0.0101 & 0.171 & 16.9 & 0.028 & 0.016--0.018 & $10^{-7}$--$4\times10^{-7}$ & 4.6 \\
+0.31 & 0.0109 & 1.45 & 0.2016--0.2299 & 0.0141 & 0.193 & 13.7 & 0.049 & 0.033 & $2\times10^{-6}$--$9\times10^{-6}$ & 6.4 \\
+0.39 & 0.0167 & 1.59 & 0.2193--0.2574 & 0.0190 & 0.226 & 12.0 & 0.070 & 0.052--0.060 & $10^{-5}$--$5\times10^{-5}$ & 8.7 \\
+0.48 & 0.0256 & 1.76 & 0.2447--0.2938 & 0.0245 & 0.271 & 11.2 & 0.086 & 0.074--0.092 & $2\times10^{-5}$--$9\times10^{-5}$ & 11.2 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Viscous lifetime}
+\label{sec:viscous}
+
+In a real ferrofluid the wall mode is damped by viscosity. The mode lies in the regime of weak
+damping, $\nu\kappa^2/\omega$ of order $10^{-2}$, where the amplitude
+of a deep-water wave decays at the rate $2\nu k^2$~\cite{lamb}. With the group velocity
+$v/2\omega$ of the mode and its width $\xi=v/m$, the distance that it travels before it decays,
+measured in units of its own width, is
+\begin{equation}
+Q_{\rm top}=\frac{m/2\omega}{2\nu\langle k^2\rangle},
+\label{eq:qtop}
+\end{equation}
+where $\langle k^2\rangle$ is the mean squared wave number of the mode weighted with its kinetic
+energy. The Dirac velocity cancels. The numerator is half the gap in frequency, so that the
+two conditions for a guided mode, a gap wider than the linewidth and a mode that travels
+farther than its width, are the same condition. In the first-order problem,
+$Q_{\rm top}\propto\kc R\sin(\Th/3)/\nu$, and the wall supercell gives $0.187$ against $0.189$
+from Eq.~\eqref{eq:qtop} at $\kc R=0.01$ and a scaled viscosity $\nu\kc^2/\sqrt{g\kc}=0.021$. In physical units the viscosity enters as
+$\nu\kc^2/\sqrt{g\kc}=\eta\,g^{1/4}\rho^{-1/4}\sigma^{-3/4}$: a large surface tension is
+favorable.
+
+On the nonlinear states $Q_{\rm top}$ grows with $\Th$ (Table~\ref{tab:states}). Viscous and
+radiative losses then compare as follows [Fig.~\ref{fig:leak}(c)]. For a viscosity of a few
+mPa\,s, $Q_{\rm top}$ is of order one and the viscous width is several times the radiative
+width of even a step wall. For a viscosity near that of water the two are comparable from
+$\Th\approx0.4$ on for a step wall, and for a wall smoothed over $\xi$ the viscous loss
+dominates by four orders of magnitude.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\todo{W4. Mechanism in one picture (flux through the triangle of three waves; mass as a sum of
+windings). What to measure: $\Th$ from the triangular asymmetry of the surface, the gap from
+$\Th$ alone; numbers of script 20 (wavelength 13.4~mm, gap 5.06--5.48~Hz at $\Th=0.39$,
+$\xi=26$~mm, template 0.46~Pa per Fourier component against a magnetic pressure of 46~Pa,
+$Q_{\rm top}=10$ at about 1~mPa\,s). Experimental basis of templates. Tilted field:
+$\Th\propto H_nH_t^3\cos3\varphi$ by symmetry (coefficient not computed). Range of validity:
+deep layer, linear magnetization, envelope treatment of walls at finite amplitude, $\chi=0.5$
+for the projected gap and the radiative width, template as a pressure.}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\todo{W4.}
+
+\begin{acknowledgments}
+\todo{Acknowledgments, funding, AI statement, and data availability: to be supplied.}
+\end{acknowledgments}
+
+\appendix
+
+\section{Radiative width of the wall mode}
+\label{app:width}
+
+We treat the pattern near a wall as locally periodic, with the Hermitian Bloch operator
+$A_0+\Th(x)A_1$, and the wall mode as $\psi_0=F(x)\,e^{i\bm K\cdot\bm x}u_\chi$, where $u_\chi$
+is the cell-periodic part of the Dirac doublet of $A_0$ in the spinor state $\chi$ of
+Eq.~\eqref{eq:jr} and $F$ is normalized to $\int F^2dx=1$. Within the doublet, $\psi_0$ solves
+Eq.~\eqref{eq:dirac}. The residual is the part of $\Th(x)A_1\psi_0$ outside the doublet. Its
+matrix element with a Bloch state $e^{i(k^*x+k_yy)}u_c$ of the continuum, normalized on a length
+$\mathcal L$, is
+\begin{equation}
+V=\frac{\Th_0}{\sqrt{\mathcal L}}\int\!dx\,\frac{\Th(x)}{\Th_0}F(x)\,
+e^{i\Delta k\,x}\,p(x),
+\end{equation}
+where $\Delta k=\kc/2-k^*$ and $p=\langle u_c^*\,(A_1u_\chi)\rangle_y=\sum_np_ne^{in\kc x}$ is the
+product of the cell-periodic parts averaged over $y$. Fermi's golden rule,
+$\gamma_r=2\pi\sum_f|V_f|^2\delta(\lam-\lam_f)$, with the two final states $\pm k^*$ of equal
+$|V|$ by the mirror $M_x$ and the density of states
+$\mathcal L/(2\pi|\partial\lam_c/\partial k_x|)$ of each, gives Eq.~\eqref{eq:width}.
+
+The operator $A_1$ can be taken at the wave vector of either state. The two choices differ in
+the single harmonics $p_n$ and agree in the sum when the product is local. For a step wall
+they agree within $2\%$ for the states of Table~\ref{tab:states}; for the smooth wall, where
+the result is dominated by the tail of $T$, they differ by up to a factor of 4. The expression
+is not valid within $\gamma_r$ of the band edge, where the density of states of the continuum
+diverges and the wall mode is repelled from the edge.
+
+The doublet of $A_0$ is exactly degenerate, $A_1$ in it has the eigenvalues $\pm\mu$ with
+$\mu=0.0487$ at $\Th_0=0.39$ against $m/\Th_0=0.0490$ from the bands, and the projected
+velocity operators $\partial A_0/\partial k_x$ and $\partial A_0/\partial k_y$ anticommute with
+each other and with $A_1$ to $10^{-13}$, with equal velocities. The spinor of the wall mode
+and the sign $s$ follow from these three matrices.
+
+\section{Reduction to six waves at $K$}
+\label{app:six}
+
+At $K$ the plane waves of the two shortest lengths, $\kappa$ and $2\kappa$, form two triplets.
+Let $P$ project on these six waves and $Q=1-P$. The eigenvalue problem of Eq.~\eqref{eq:bloch},
+written as $U''c=\lam\,\rho\,G^{-1}c$, reduces exactly to
+\begin{equation}
+\big[D_{PP}-D_{PQ}\,D_{QQ}^{-1}\,D_{QP}\big]c_P=0,
+\end{equation}
+with $D=U''-\lam\,\rho\,G^{-1}$, which we evaluate at the energy of the doublet. \todo{W3b: write the reduction with both operators in full, define $s_a$, $s_b$,
+$c_\pm$, $c'$ as its matrix elements, and state the action of the mirror times time reversal.}
+The reduced levels agree with the full bands ($0.0572$ against $0.0572$ for the splitting per
+unit $\Th$ at $\chi=0.5$, $0.1535$ against $0.1551$ at $\chi=1$, at the smallest $\Th$).
+
+\section{Numerical details}
+\label{app:numerics}
+
+\todo{W3b: grid convergence of the Dirac masses ($18\times18$ against $24\times24$); residuals
+of the static solutions ($5\times10^{-12}$); equality of the spectra of the $+\Th$ and $-\Th$
+states; spacing of $k_x$ in the projected bands (21 points, 11 for $|q_y|>0.06$) and in the
+derivative $\partial\lam_c/\partial k_x$ (0.04 for three of the five states); supercell sizes of
+the first-order problem; list of scripts per figure and table.}
+
+\bibliography{refs}
+
+\end{document}
