@@ -36,9 +36,10 @@ All DOIs resolve to the cited record (Crossref, 2026-12-23); none is marked retr
 | beetz2008 | stripe forcing at the critical wavelength, modulation 5 % of the field; fluids of 4.7 and 120 mPa s | full text, arXiv:0803.3038 |
 | boyer2009 | rho = 1324 kg/m^3, surface tension 0.059 N/m, chi_i = 0.69, viscosity close to that of water | full text, arXiv:0909.3504 |
 | friedrich2011, shani2010, domino2016, kharbedia2024, cowley1967, gailitis1977, craig1993, zakharov1968 | as cited | full text, earlier (see plan document) |
-| semenoff1984 | mass of the honeycomb Dirac point from the sublattice difference | NOT read in full (record only) |
-| jackiw1976 | zero mode where the mass changes sign | NOT read in full (record only) |
-| golubitsky1984, hoyle2000 | hexagons and triangles as patterns of three waves distinguished by the total phase | NOT read in full (record only) |
+| semenoff1984 | honeycomb lattice with different atoms on sublattices A and B: energy difference beta gives the mass m = 2 beta/(sqrt(3) alpha a), graphite at beta = 0 | full text (PDF from the author, 2026-12-23) |
+| jackiw1976 | Sec. II A: Dirac equation with a mass that tends to +m and -m on the two sides of a kink has one normalizable zero-energy solution, Eq. (2.6), the exponential of the integrated mass | full text (PDF from the author) |
+| golubitsky1984 | Eq. (2.11): sum of the three phases Phi, invariant under translations; hexagons at 0 and pi, regular triangles at pi/2, triangles in between (their Fig. 5) | full text (PDF from the author) |
+| hoyle2000 | cited beside golubitsky1984 for hexagons and triangles | NOT read in full (record only) |
 | lamb | decay rate 2 nu k^2 of a deep-water wave | NOT rechecked (textbook; section number to be added) |
 
 ## 3. Figures and tables

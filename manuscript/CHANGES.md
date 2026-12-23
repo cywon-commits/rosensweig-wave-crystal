@@ -72,3 +72,9 @@ No calculation changed. Corrections:
 - Fluid constants now cited (boyer2009, read in full: rho, sigma, chi_i = 0.69, viscosity close to water).
 - Discussion: modulation of 5 % and viscosities of 4.7 and 120 mPa s from beetz2008 added.
 - Table order fixed (I, II, III); Fig. 4, Fig. 5, and Table III moved nearer to their mentions; three unused bib entries removed.
+
+## 2026-12-23 (three references read from the author's PDFs)
+
+Wording only: Sec. II B now states what golubitsky1984 contains (sum of phases separates hexagons at 0 and pi from
+triangles, regular triangles at pi/2); the two sentences that cite semenoff1984 say "energies of the two sublattices".
+jackiw1976 agrees with Eq. (17) as cited. hoyle2000 is the only reference still cited from its record alone.
