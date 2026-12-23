@@ -6,7 +6,7 @@ Model: Dirac doublet with mass m(x) = mu Theta(x) coupled to a parabolic band la
 w Theta(x) exp(-i dk x). Width (full, in lam = omega^2) of the wall mode at detuning delta above the band edge:
     gamma = 2 (w Theta0)^2 |T(dk)|^2 / (2 sqrt(alpha delta)),   T(dk) = int tau(x) F(x) exp(-i dk x) dx,
 tau = Theta/Theta0, F the normalized envelope. Sharp wall: F = exp(-|x|/xi)/sqrt(xi); tanh wall of width xi:
-F = sech(x/xi)/sqrt(2 xi). The coupling is written w = r mu (r of order one is NOT computed here).
+F = sech(x/xi)/sqrt(2 xi). The coupling is written w = r mu; script 18 computes it (effective r = 0.9 with all umklapp channels).
 -> data/leakage_estimate.csv, data/leakage_estimate.json"""
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # noqa: E702
 import csv
@@ -15,8 +15,13 @@ import json
 import numpy as np
 from _common import DATA
 
-V_DIRAC = 0.134  # d omega^2 / dq of the nonlinear Dirac cone, chi = 0.5 (script 11)
-QTOP = {0.388: 1.0}  # viscous figure of merit near Theta = 0.4 at eta = 5 mPa s (script 11): half gap / (2 nu <k^2>)
+
+
+def dirac_velocity(Th):
+    """d omega^2/dq of the Dirac cone at this amplitude, from script 18 (it grows with the amplitude: 0.171 at
+    Theta = 0.24, 0.226 at Theta = 0.39; 0.134 is the small-amplitude value of script 11)."""
+    f = DATA / f'leakage_coupling_Th{Th:.2f}.json'
+    return json.loads(f.read_text())['v'] if f.exists() else 0.134
 
 
 def T2_numeric(dk, xi, kind):
@@ -51,6 +56,7 @@ def load(tags):
 rows, out = [], {}
 for tags in (['Th039_neg', 'Th039_pos'], ['Th024']):
     qy, lam, kx, b, Th = load(tags)
+    V_DIRAC = dirac_velocity(Th)
     i0 = int(np.argmin(abs(qy)))
     l3K, l4K = lam[i0, -1, 3], lam[i0, -1, 4]
     m, lamD = 0.5 * (l4K - l3K), 0.5 * (l4K + l3K)
@@ -58,7 +64,7 @@ for tags in (['Th039_neg', 'Th039_pos'], ['Th024']):
     alpha = np.polyfit(kx[:4] ** 2, lam[i0, :4, 4], 1)[0]
     ve = np.polyfit(qy, lam[:, 0, 4], 1)[0] if len(qy) > 2 else np.nan
     xi = V_DIRAC / m
-    rec = dict(Theta=Th, m=m, lamD=lamD, E_edge=Ee, alpha=alpha, v_edge=ve, xi=xi, mu=m / Th, b=b)
+    rec = dict(Theta=Th, v=V_DIRAC, m=m, lamD=lamD, E_edge=Ee, alpha=alpha, v_edge=ve, xi=xi, mu=m / Th, b=b)
     if np.isfinite(ve):
         rec['q_star'] = (lamD - Ee) / (ve + V_DIRAC)  # wall mode lamD - v q meets the edge E_e + v_e q
         rec['q_gap'] = m / V_DIRAC
@@ -89,7 +95,7 @@ with open(DATA / 'leakage_estimate.csv', 'w', newline='') as fh:
     w.writerows(rows)
 (DATA / 'leakage_estimate.json').write_text(json.dumps(out, indent=1))
 # scaling check of the sharp-wall law gamma/gap ~ Theta^2 at fixed delta, alpha, dk (mu, v fixed)
-mu, dk, alpha, delta = 0.049, 0.41, 2.6, 0.02
+V_DIRAC, mu, dk, alpha, delta = 0.226, 0.049, 0.41, 2.6, 0.02
 for Th in (0.1, 0.2, 0.4):
     m = mu * Th
     xi = V_DIRAC / m

@@ -140,21 +140,32 @@ q_y = 0: bands 2|3 +0.007, 3|4 +0.035, 5|6 +0.014. So at this amplitude a wall m
 lower part of the Dirac gap at q_y > 0; elsewhere it overlaps the k_x ≈ 0 continuum of band 5 (momentum mismatch
 k_c/2) and can leak. A nonlinear wall supercell would be needed for the leakage rate.
 
-### Leakage of the wall mode: symmetry and golden-rule estimate (script 17)
+### Leakage of the wall mode: symmetry, golden-rule estimate and coupling (scripts 17, 18)
 
-No new band calculation; inputs are the projected bands of script 16 (`data/leakage_estimate.csv`, `.json`).
+Inputs of script 17 are the projected bands of script 16 (`data/leakage_estimate.csv`, `.json`); script 18 computes
+the coupling from bulk matrix elements (`data/leakage_coupling_Th*.json`, about 4 min per state at N = 18).
 Symmetry of a wall along y centred on a mirror line: translations along y (k_y), M_x combined with Θ → −Θ (keeps
 k_y), M_y (k_y → −k_y), time reversal. K and K′ project to different k_y, so the valley is conserved exactly; the
 wall mode is an M_x eigenstate whose eigenvalue is its chirality; the two walls (Θ: + → − and − → +) are not related
 by symmetry and carry opposite chirality at K. No symmetry forbids coupling to the continuum. M_yT makes the bulk
 bands even in k_x at fixed k_y, so band edges sit at k_x = 0 and k_c/2: the continuum that enters the gap is the
-upper Dirac band itself (band 5) at k_x = 0, half a period from K, with edge slope dω²/dq_y = +0.175 > v = 0.134.
-Hence only the wall whose K mode has negative slope has a bound segment, for q_y > q* ≈ 0.06 (out to 0.14).
-Elsewhere the mode is a resonance. With the coupling w Θ(x) e^{−iΔk x} between the doublet and a parabolic band
-E_e + α k_x², the full width in ω² at detuning δ above the edge is γ = (wΘ₀)² |T(Δk)|² / √(αδ), T the Fourier
-transform of (Θ/Θ₀) × envelope. Sharp wall: |T|² = 4Δk²ξ³/(1 + Δk²ξ²)², so γ/gap ≈ 2r²m²/(Δk² v √(αδ)) ∝ Θ²
-(w = r m/Θ, r of order one not computed). Wall smoothed over ξ: |T|² = (π²Δk²ξ³/2) sech²(πΔkξ/2), exponentially
-small. Numbers at mid gap (r = 1): Θ = 0.39 (Δk ξ = 2.9): γ/gap = 0.12 sharp, 0.006 smooth; Θ = 0.24 (Δk ξ = 5.0):
-0.053 and 2×10⁻⁵. The viscous width at η = 5 mPa s is about the gap itself (Q_top ≈ 1), so leakage is the smaller
-loss unless r ≳ 3. Not done: r from the bulk matrix element or a wall supercell; the formula fails within
-δ ≲ γ of the band edge.
+upper Dirac band itself (band 5) at k_x = 0, half a period from K. Its edge moves as 0.2189 + 0.175 q_y (Θ = 0.39),
+the wall mode as 0.2383 ∓ v q_y with v = 0.226, so only the wall whose K mode moves against the edge is bound, for
+q_y > q* = 0.048 (gap half-width m/v = 0.084); the other wall is a resonance throughout.
+Width of the resonance: with the coupling Θ(x) H₁ between the doublet and the band E_e + α k_x², the full width in
+ω² is γ = 2Θ₀² |Σ_n p_n T(Δk + n k_c)|² / |∂λ_c/∂k_x|, T the Fourier transform of (Θ/Θ₀) × envelope and p_n the
+harmonics of the cell-periodic product of the two Bloch functions with H₁ = [A(+Θ) − A(−Θ)]/2Θ.
+Sharp wall: |T|² = 4Δk²ξ³/(1 + Δk²ξ²)², γ/gap ∝ Θ². Wall smoothed over ξ: |T|² = (π²Δk²ξ³/2) sech²(πΔkξ/2).
+Script 18 (χ = 0.5, N = 18): A(+Θ) and A(−Θ) have the same levels; H₁ in the Dirac doublet of H₀ = [A(+Θ) + A(−Θ)]/2
+is ±0.0487 (m/Θ from the gap: 0.0490); v = 0.226 at Θ = 0.39 and 0.171 at Θ = 0.24 (ξ = 12.0, 16.9; 0.134 is the
+small-amplitude value). The n = 0 coupling ratio is r = 0.90 or 0.43 depending on whether H₁ is taken at K or at k*,
+but the sum over all harmonics agrees for the two orderings:
+
+| Θ | wall with bound segment, sharp | other wall, sharp | tanh wall of width ξ |
+|---|---|---|---|
+| 0.39 | γ/gap = 0.07 | 0.03–0.08 | 10⁻⁵–10⁻⁴ |
+| 0.24 | 0.027 | 0.011–0.024 | 10⁻⁷ |
+
+The ratio 0.07/0.027 = 2.6 = (0.388/0.241)², the Θ² law. The viscous width at η = 5 mPa s is about the gap itself
+(Q_top ≈ 1), so leakage is at most about 7% of the viscous loss. Not done: a wall supercell to confirm the envelope
+treatment, and which physical wall (+ → − or − → +) has the bound segment; the formula fails within δ ≲ γ of the edge.
