@@ -169,3 +169,14 @@ but the sum over all harmonics agrees for the two orderings:
 The ratio 0.07/0.027 = 2.6 = (0.388/0.241)², the Θ² law. The viscous width at η = 5 mPa s is about the gap itself
 (Q_top ≈ 1), so leakage is at most about 7% of the viscous loss. Not done: a wall supercell to confirm the envelope
 treatment, and which physical wall (+ → − or − → +) has the bound segment; the formula fails within δ ≲ γ of the edge.
+
+### Wall type and laboratory numbers (scripts 19, 20)
+
+Script 19: the wall where Θ goes from − to + along +G₁ carries the K mode with slope −0.226 (against the band edge,
++0.175) and therefore the bound segment; in real space it is the wall whose deeper hollows point away from the wall
+on both sides (for Θ > 0 the deeper hollows are displaced from the peaks along +G_j). Script 20 converts the
+χ = 0.5 results to laboratory units (`data/experiment_numbers.json`): with ρ = 1324 kg/m³ and σ = 0.059 N/m the
+Dirac gap at Θ = 0.39 is 5.06–5.48 Hz, ξ = 26 mm, the template 0.46 Pa per Fourier component (about 45 μT by the
+flat-surface estimate δH/M_c = H/4), and Q_top = 8.7 at 1 mPa s; Q_top ∝ σ^(3/4) ρ^(1/4)/η.
+The Dirac velocity grows with amplitude (0.134, 0.171, 0.226 at Θ = 0, 0.24, 0.39), so ξ = v/m is 16.9 and 12.0 at
+Θ = 0.24 and 0.39; the ξ column of `nonlinear_dirac_*.csv` uses the Θ = 0 velocity and is too short by 1.3–1.7.

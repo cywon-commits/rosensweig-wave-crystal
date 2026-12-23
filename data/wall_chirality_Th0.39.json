@@ -1,0 +1,28 @@
+{
+ "chi": 0.5,
+ "N": 18,
+ "H": 0.01669,
+ "Theta": 0.38805720413715117,
+ "mu": 0.04867951333942942,
+ "v": 0.22636950817600784,
+ "deeper_hollow_along_plus_G_for_positive_Theta": true,
+ "heights": {
+  "peak": 0.9235344229780699,
+  "plus": -0.43887884238867303,
+  "minus": -0.2660778735281499
+ },
+ "walls": [
+  {
+   "wall": "Theta from - to + along +G_1",
+   "W_eigenvalue": -4.417565265927006,
+   "slope_at_K": -0.22636950817600776,
+   "deeper_hollows_point": "away from the wall"
+  },
+  {
+   "wall": "Theta from + to - along +G_1",
+   "W_eigenvalue": 4.417565265927047,
+   "slope_at_K": 0.22636950817600768,
+   "deeper_hollows_point": "towards the wall"
+  }
+ ]
+}

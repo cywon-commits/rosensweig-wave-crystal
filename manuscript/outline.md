@@ -1,12 +1,12 @@
 # Paper II: W1 (story) and W2 (figures, section outline)
 
-Draft of 2026-12-23 for the author to confirm (key sentence, journal, what stays out). Writing guide: W1-W8, as
-for Paper I. Units: rho = g = sigma = 1, k_c = 1; beta = (mu_r - 1)/(mu_r + 1); kappa = k_c/sqrt(3) = |K|;
+W1 confirmed by the author on 2026-12-23: key sentence K1, Physical Review E as companion to Paper I, N1 and N4
+before W3, N2 and N3 stated as limits. Writing guide: W1-W8, as for Paper I. Units: rho = g = sigma = 1, k_c = 1; beta = (mu_r - 1)/(mu_r + 1); kappa = k_c/sqrt(3) = |K|;
 frequencies as omega^2. Sources of every number: README sections and `data/` files named in the last column.
 
-## W1. Key sentence (to be confirmed)
+## W1. Key sentence (confirmed 2026-12-23)
 
-K1 (recommended). We show that the triad phase Theta of a hexagonal Rosensweig pattern is a Dirac mass for the
+K1. We show that the triad phase Theta of a hexagonal Rosensweig pattern is a Dirac mass for the
 surface waves that ride on the pattern: a weak magnetic template that sets Theta opens the Dirac point at K by
 2 sqrt(3) t sin(Theta/3), and a wall between +Theta and -Theta carries one valley-locked mode per valley. On
 nonlinear equilibria we find the mass 2.4 times larger than this leading-order law and the wall mode bound on part
@@ -41,15 +41,38 @@ triad phase: ... Kept as a section (C5), not as the key sentence: verified semi-
 | C12 | A tilted field alone can produce Theta: B first appears in E1 x E2, so Theta is proportional to H_n H_t^3 cos 3 phi | symmetry only | coefficient not computed | one sentence in Discussion |
 | C13 | One-dimensional ridge crystal: zone-boundary gap g k_c^2 R [1/4 - eps + beta (1 + eps)] | proved (leading order); numerically checked | plane-wave model | Appendix or Sec. III paragraph |
 
-## W1. Open before W3 (author to decide which are needed)
+## W1. Results of N1 and N4 (2026-12-23)
 
-- N1. Which physical wall (+ to - or - to +) has the bound segment: sign of the chirality from the nonlinear K
-  doublet and the template geometry. Small calculation (eigenvectors already in script 18).
+N1 (script 19, `data/wall_chirality_Th0.39.json`). In the frame with x along G_1 and K = (k_c/2, +kappa/2), the
+wall where Theta goes from - to + along +G_1 has the K mode with slope d omega^2/d q_y = -0.226, against the band
+edge (+0.175): this wall has the bound segment. The other wall (+ to -) has slope +0.226 and is a resonance
+throughout. Real-space label: for Theta > 0 the deeper hollows of the pattern are displaced from the peaks along
++G_j (heights -0.439 against -0.266 at Theta = 0.39), so the wall with the bound segment is the one whose deeper
+hollows point away from the wall on both sides. Checks: projected velocities v_x = v_y = 0.2264, all three
+anticommutators below 1e-13. Envelope level; no wall supercell.
+
+N4 (script 20, `data/experiment_numbers.json`), chi = 0.5 results with density and surface tension of the fluid
+of Boyer and Falcon (1324 kg/m^3, 0.059 N/m; its susceptibility is 0.69, not 0.5): wavelength 13.4 mm; Dirac gap
+5.06-5.48 Hz at Theta = 0.39 and 4.70-4.94 Hz at Theta = 0.24; wall-mode speed 3.3 cm/s; xi = 26 mm (1.9
+wavelengths) and 36 mm. Template: 0.46 Pa per Fourier component for Theta = 0.39, against a magnetic pressure of
+46 Pa; as a field, about 36 A/m (45 microtesla, 0.14 % of the critical field) per component. This last conversion
+is an estimate for a flat surface and linear magnetisation (dH/M_c = H/4), not a result of the solver.
+Viscosity: Q_top = 8.7 at 1 mPa s for Theta = 0.39 (16 at Theta = 0.67); Q_top = 10 needs 0.87 mPa s at
+Theta = 0.39 and is reached at 1.1-1.6 mPa s for Theta = 0.48-0.67. Scaling: Q_top proportional to
+sigma^(3/4) rho^(1/4)/eta. For the fluid assumed in script 11 (1200 kg/m^3, 0.030 N/m) the same Q_top needs 0.5-0.9 mPa s.
+
+Correction found on the way: the Dirac velocity grows with the amplitude (0.134 at Theta = 0, 0.171 at 0.24, 0.226
+at 0.39), so xi = v/m is 16.9 and 12.0 (1/k_c) at Theta = 0.24 and 0.39, not 13.2 and 7.0 as in
+`nonlinear_dirac_chi0.5_N18.csv`, which uses the Theta = 0 velocity. "xi three to four times shorter than O(R)"
+becomes about two times. Q_top is not affected.
+
+## W1. Open (stated as limits unless the author asks)
+
 - N2. One nonlinear wall supercell point to test the envelope treatment of C8-C9. Large calculation; optional if
   the paper states the envelope assumption.
 - N3. C9 at chi = 1 (the mass is 2.7 times larger there, the projected gap has not been computed).
-- N4. Experimental numbers for the Discussion: template field modulation needed for Theta = 0.4 in a named fluid;
-  viscosity at which Q_top = 10.
+- N5. The template as a field: the solver imposes a pressure; a magnetostatic template (field modulation as a
+  boundary condition) would replace the estimate dH/M_c = H/4.
 
 ## W1. Not in this paper
 
@@ -57,7 +80,7 @@ Acoustic phonons, elastic constants, viscous crossover of phonons (Paper I); fro
 nonlinear magnetisation; Theta near pi (lower-gap physics beyond C2); defects and melting; the coefficient of the
 tilted-field Theta (C12 is symmetry only); time-dependent templates.
 
-## W1. Reader and journal (to be confirmed)
+## W1. Reader and journal (confirmed 2026-12-23: option A)
 
 Option A: Physical Review E, Regular Article, companion to Paper I (same notation, cross-references both ways).
 Option B: Physical Review Research or Physical Review Fluids, if the paper is to stand alone for the topological
