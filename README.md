@@ -139,3 +139,22 @@ the same k_y line, so the projected gap is −0.0004 at q_y = 0. It is tilted: �
 q_y = 0: bands 2|3 +0.007, 3|4 +0.035, 5|6 +0.014. So at this amplitude a wall mode is a true bound state only in the
 lower part of the Dirac gap at q_y > 0; elsewhere it overlaps the k_x ≈ 0 continuum of band 5 (momentum mismatch
 k_c/2) and can leak. A nonlinear wall supercell would be needed for the leakage rate.
+
+### Leakage of the wall mode: symmetry and golden-rule estimate (script 17)
+
+No new band calculation; inputs are the projected bands of script 16 (`data/leakage_estimate.csv`, `.json`).
+Symmetry of a wall along y centred on a mirror line: translations along y (k_y), M_x combined with Θ → −Θ (keeps
+k_y), M_y (k_y → −k_y), time reversal. K and K′ project to different k_y, so the valley is conserved exactly; the
+wall mode is an M_x eigenstate whose eigenvalue is its chirality; the two walls (Θ: + → − and − → +) are not related
+by symmetry and carry opposite chirality at K. No symmetry forbids coupling to the continuum. M_yT makes the bulk
+bands even in k_x at fixed k_y, so band edges sit at k_x = 0 and k_c/2: the continuum that enters the gap is the
+upper Dirac band itself (band 5) at k_x = 0, half a period from K, with edge slope dω²/dq_y = +0.175 > v = 0.134.
+Hence only the wall whose K mode has negative slope has a bound segment, for q_y > q* ≈ 0.06 (out to 0.14).
+Elsewhere the mode is a resonance. With the coupling w Θ(x) e^{−iΔk x} between the doublet and a parabolic band
+E_e + α k_x², the full width in ω² at detuning δ above the edge is γ = (wΘ₀)² |T(Δk)|² / √(αδ), T the Fourier
+transform of (Θ/Θ₀) × envelope. Sharp wall: |T|² = 4Δk²ξ³/(1 + Δk²ξ²)², so γ/gap ≈ 2r²m²/(Δk² v √(αδ)) ∝ Θ²
+(w = r m/Θ, r of order one not computed). Wall smoothed over ξ: |T|² = (π²Δk²ξ³/2) sech²(πΔkξ/2), exponentially
+small. Numbers at mid gap (r = 1): Θ = 0.39 (Δk ξ = 2.9): γ/gap = 0.12 sharp, 0.006 smooth; Θ = 0.24 (Δk ξ = 5.0):
+0.053 and 2×10⁻⁵. The viscous width at η = 5 mPa s is about the gap itself (Q_top ≈ 1), so leakage is the smaller
+loss unless r ≳ 3. Not done: r from the bulk matrix element or a wall supercell; the formula fails within
+δ ≲ γ of the band edge.
