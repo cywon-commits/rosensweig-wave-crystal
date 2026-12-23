@@ -40,3 +40,25 @@ Open points:
   the companion manuscript. References for valley modes in fabricated wave crystals and for templates are added in W4.
 - The AI statement in Sec. V is a draft wording.
 - Numbers quoted in the text and their sources: outline.md (claims table), tables.md, README sections of scripts 9-20.
+
+## 2026-12-23 (W4): abstract, Introduction, Discussion, Conclusion
+
+Wording (no change of any computed result):
+- Abstract written from the confirmed key sentence; Introduction (4 paragraphs + organization), Discussion
+  (mass as a phase; what to measure; setting Theta; losses; limits), Conclusion.
+- Data statement in Appendix C now names the repository; the version tag is still open.
+- Title kept.
+
+New statement that is not in W1-W3 (one line of algebra, no numerics):
+- Discussion, "What to measure": for a first-harmonic pattern the two hollows differ in depth by
+  6 sqrt(3) R sin(Theta/3), hence Delta_up = (t/3R) x depth difference at leading order.
+  From zeta0 = sum 2R cos(G_j.x + Theta/3) at G_j.x = +-2 pi/3.
+
+References: 13 new entries, each checked against its Crossref record (title, authors, volume, pages, year;
+none retracted). TODO- prefixes removed from hoyle2000 and jackiw1976 after the check. Read in full earlier:
+cowley1967, gailitis1977, friedrich2011, shani2010, domino2016, kharbedia2024. Cited from title/abstract only,
+to be read by the author before submission: semenoff1984, xiao2007, martin2008, jackiw1976, lu2017, ma2016,
+laforge2019, makwana2020, golubitsky1984, hoyle2000, beetz2008.
+
+Open for the author: acknowledgments and funding; AI statement wording; version tag; source of the fluid
+constants (rho = 1324 kg/m^3, sigma = 0.059 N/m) to be cited; tilted-field coefficient not computed.

@@ -1,6 +1,5 @@
 % Paper II: the triad phase of a Rosensweig pattern as a Dirac mass for surface waves
-% Draft stage W3 (model, methods, results; Secs. II-VIII and appendixes). Abstract, Introduction,
-% Discussion and Conclusion are placeholders for stage W4. Decisions and open items: outline.md, CHANGES.md.
+% Draft stage W4 (all sections written). Open: acknowledgments, AI statement wording, version tag. Decisions and open items: outline.md, CHANGES.md.
 \documentclass[aps,pre,reprint,superscriptaddress,amsmath,amssymb,floatfix,longbibliography]{revtex4-2}
 \usepackage{graphicx}
 \usepackage{bm}
@@ -14,7 +13,7 @@
 
 \begin{document}
 
-\title{Triad phase of a Rosensweig pattern as a Dirac mass for surface waves}   % provisional, fixed in W4
+\title{Triad phase of a Rosensweig pattern as a Dirac mass for surface waves}
 
 \author{Changyeon Won}   % author list and order to be confirmed
 \email{cywon@khu.ac.kr}
@@ -23,15 +22,19 @@
 \date{\today}
 
 \begin{abstract}
-\todo{W4. Key sentence (confirmed 2026-12-23): We show that the triad phase $\Theta$ of a
-hexagonal Rosensweig pattern is a Dirac mass for the surface waves that ride on the pattern: a
-weak magnetic template that sets $\Theta$ opens the Dirac point at $K$ by
-$2\sqrt3\,t\sin(\Theta/3)$, and a wall between $+\Theta$ and $-\Theta$ carries one valley-locked
-mode per valley. On nonlinear equilibria we find the mass 2.4 times larger than this
-leading-order law and the wall mode bound on part of the gap and elsewhere a resonance whose
-radiative width is below a tenth of the gap for a step wall and exponentially smaller for a
-smooth one, so that its lifetime is set by viscosity unless the wall is sharper than the pattern
-wavelength.}
+Above the Rosensweig instability a ferrofluid surface in a vertical magnetic field forms a
+hexagonal lattice of spikes, and surface waves that ride on this pattern have Bloch bands with
+a Dirac point at the corner $K$ of the Brillouin zone. We show that the triad phase $\Theta$ of
+the pattern, the sum of the phases of its three waves, is a Dirac mass for these waves: a weak
+magnetic template that sets $\Theta$ opens the Dirac point by $2\sqrt3\,t\sin(\Theta/3)$,
+where the coupling $t$ is proportional to the pattern amplitude, and a wall between domains of
+$+\Theta$ and $-\Theta$ carries one valley-locked mode per valley. On nonlinear equilibria of
+the full free-surface problem we find the mass 2.4 times larger than this leading-order law
+at small $\Theta$, because a second triplet of waves mixes into the Dirac doublet with a phase
+of the same sign. The gap is local in the wave vector along the wall. We find the wall mode
+bound on part of the gap and elsewhere a resonance, whose radiative width is below a tenth of
+the gap for a step wall and exponentially smaller for a smooth one, so that its lifetime is
+set by viscosity unless the wall is sharper than the pattern wavelength.
 \end{abstract}
 
 \maketitle
@@ -39,9 +42,52 @@ wavelength.}
 \section{Introduction}
 \label{sec:intro}
 
-\todo{W4. Broad question; why a self-organized pattern is a clean system; what is known (Dirac
-points and valley modes in fabricated wave crystals, triangle patterns and the phase $\Theta$ in
-pattern formation, Paper I) and what is open; the answer; organization.}
+Waves in a medium with the symmetry of the hexagonal lattice have Dirac points at the corners
+$K$ and $K'$ of the Brillouin zone. A perturbation that removes the twofold rotation and keeps
+the threefold one gives the Dirac point a mass~\cite{semenoff1984}, the Berry curvature of
+the split bands has opposite signs in the two valleys~\cite{xiao2007}, and a wall across
+which the mass changes sign binds modes that run in opposite directions in the two
+valleys~\cite{jackiw1976,martin2008}. Such valley modes have been observed for
+sound~\cite{lu2017}, proposed for light in silicon structures~\cite{ma2016}, and observed for
+gravity-capillary waves on water~\cite{laforge2019,makwana2020}. In these systems the
+crystal is a fabricated structure, and the sign and size of the mass are set by its geometry.
+
+A pattern that a fluid forms by itself is a crystal of another kind. In a vertical magnetic
+field above a critical strength the flat surface of a ferrofluid is unstable~\cite{cowley1967}
+and settles into a hexagonal lattice of spikes~\cite{gailitis1977}. The lattice is a solution
+of the same equations that govern the waves on it. The periodic medium then has no
+parameters besides those of the liquid and the field, and its band structure follows from one
+Hamiltonian. Self-organized surface patterns have so far been treated as elastic media: the
+lattices of Faraday waves carry transverse waves~\cite{shani2010,domino2016} and collective
+lattice excitations~\cite{kharbedia2024}, and the Rosensweig lattice has two phonon branches
+whose stiffness we derived in the companion paper~\cite{paperI}. We are not aware of a study
+of the Bloch bands of surface waves on such a pattern at wavelengths comparable to its period,
+or of their Dirac points.
+
+A hexagonal pattern of three waves has one internal variable besides its amplitude and its two
+translations, the sum $\Theta$ of the three phases. Hexagons have $\Theta=0$ or $\pi$, and
+other values give patterns of triangular symmetry~\cite{golubitsky1984,hoyle2000}. A pattern
+with $\Theta\neq0,\pi$ has lost the twofold rotation and kept the threefold one, which is the
+reduction of symmetry that gives a Dirac point a mass. In contrast to the geometry of a
+fabricated crystal, $\Theta$ is a continuous variable of the pattern, and a weak static field
+with the periodicity of the pattern can set it. Magnetic forcing of a ferrofluid surface with
+a spatial modulation near the critical wavelength has been realized for
+stripes~\cite{beetz2008,friedrich2011}.
+
+In this paper we show that $\Theta$ is the Dirac mass of the surface waves. At leading order
+in the pattern amplitude the three plane waves that meet at $K$ are coupled around a triangle
+that the phase $\Theta$ threads as a flux, the Dirac point opens by
+$2\sqrt3\,t\sin(\Theta/3)$, and the valley Chern numbers and the wall modes follow
+(Sec.~\ref{sec:mass}). A template whose pressure is of the order of a hundredth of the magnetic pressure sets $\Theta$ to the values studied here
+(Sec.~\ref{sec:template}). We then compute nonlinear equilibria with $\Theta\neq0$ and their
+Bloch bands. We find the mass larger than the leading-order law and trace the excess to a
+second triplet of waves by an exact reduction to six waves (Sec.~\ref{sec:nonlinear}). At
+finite amplitude the gap at $K$ is not a gap of the whole band structure. We find that the
+wall mode is bound on a part of the gap for one of the two walls and is a resonance elsewhere,
+and we estimate its radiative width from the bulk operators of the two domains
+(Sec.~\ref{sec:walls}). Section~\ref{sec:viscous} compares this width with the viscous one,
+and Sec.~\ref{sec:discussion} states what an experiment would measure and where the
+treatment stops.
 
 \section{Model and symmetries}
 \label{sec:model}
@@ -112,7 +158,7 @@ its shape. For $\Th=0$ the pattern is the lattice of spikes, for $\Th=\pi$ the l
 and in between the up-down asymmetric hexagons deform into triangles
 [Figs.~\ref{fig:patterns}(a)--\ref{fig:patterns}(c)]. This one-parameter family was written down
 by Cowley and Rosensweig~\cite{cowley1967} and is known from the amplitude equations of
-hexagonal patterns~\cite{TODO-hoyle2000}. The cubic term of the energy,
+hexagonal patterns~\cite{golubitsky1984,hoyle2000}. The cubic term of the energy,
 $-2\gamma R^3\cos\Th$ per area with $\gamma=3\beta(1+\eps)$, selects $\Th=0$ in a ferrofluid; the
 frequency of the mode that changes $\Th$ is given in Ref.~\cite{paperI}.
 
@@ -436,7 +482,7 @@ doublet obey
 \label{eq:dirac}
 \end{equation}
 with $m(x)$ proportional to $\Th(x)$ and $\lam_D$ the center of the gap. It has the bound
-solution of Jackiw and Rebbi~\cite{TODO-jackiw1976},
+solution of Jackiw and Rebbi~\cite{jackiw1976},
 \begin{gather}
 \psi\propto\exp\!\Big[-\frac1v\int_0^x\!m(x')\,dx'\Big]\chi,\qquad
 \sigma_y\chi=s\,\chi,\nonumber\\
@@ -623,19 +669,77 @@ dominates by four orders of magnitude.
 \section{Discussion}
 \label{sec:discussion}
 
-\todo{W4. Mechanism in one picture (flux through the triangle of three waves; mass as a sum of
-windings). What to measure: $\Th$ from the triangular asymmetry of the surface, the gap from
-$\Th$ alone; numbers of script 20 (wavelength 13.4~mm, gap 5.06--5.48~Hz at $\Th=0.39$,
-$\xi=26$~mm, template 0.46~Pa per Fourier component against a magnetic pressure of 46~Pa,
-$Q_{\rm top}=10$ at about 1~mPa\,s). Experimental basis of templates. Tilted field:
-$\Th\propto H_nH_t^3\cos3\varphi$ by symmetry (coefficient not computed). Range of validity:
-deep layer, linear magnetization, envelope treatment of walls at finite amplitude, $\chi=0.5$
-for the projected gap and the radiative width, template as a pressure.}
+\emph{A mass that is a phase.} In a honeycomb crystal the Dirac mass is the difference between
+two sublattices~\cite{semenoff1984}. The pattern considered here has one spike per cell and no
+sublattices. Its mass is the flux $\Theta$ through the triangle of the three waves at $K$,
+and it has the properties of a phase: the gap follows $\sin(\Theta/3)$ on three branches, the
+Dirac point moves from the upper to the lower pair of levels between $\Theta=0$ and $\pi$
+[Eq.~\eqref{eq:gaps}], and the valley Chern numbers are linear in $\Theta$
+[Eq.~\eqref{eq:chern}]. At finite amplitude the same structure holds bond by bond. Each bond
+of the six-wave problem carries the phase of its winding, and the mass is the sum
+(Table~\ref{tab:winding}).
+
+\emph{What to measure.} The phase $\Theta$ can be read from the static surface. For a pattern
+of first harmonics the two hollows of the unit cell differ in depth by
+$6\sqrt3\,R\sin(\Theta/3)$, which has the same dependence on $\Theta$ as the gap, so that
+$\Delta_{\rm up}=(t/3R)$ times the depth difference at leading order. More generally $\Theta$
+is the sum of the phases of the three first Fourier components of the measured profile, which
+does not depend on the choice of origin. With $\Theta$ and the amplitude known, the gap at $K$
+is predicted without a free parameter, by Eq.~\eqref{eq:gaps} at leading order and by
+Table~\ref{tab:states} on the nonlinear states. For orientation we convert the state
+$\Theta=0.39$ of Table~\ref{tab:states} with $\rho=1324$~kg/m$^3$ and
+$\sigma=0.059$~N/m. The pattern wavelength is 13.4~mm, the gap at $K$ extends from 5.06 to
+5.48~Hz, the wall mode is 26~mm wide, about two wavelengths, and travels at 3.3~cm/s. These
+numbers combine the dimensionless results for $\chi=0.5$ with the two constants and give
+orders of magnitude, not a prediction for a particular fluid.
+
+\emph{Setting $\Theta$.} The template that holds this state is a pressure of 0.46~Pa per
+Fourier component, against a magnetic pressure of 46~Pa at the critical field. For a flat
+surface this corresponds to a modulation of the field of the order of $10^{-3}$ of the
+critical field. The stripe forcing of Refs.~\cite{beetz2008,friedrich2011} is of this kind; a
+template of hexagonal symmetry with a controlled phase has, to our knowledge, not been
+reported. A second route needs no template. The phase $\Theta$ is odd under the twofold
+rotation and under the mirrors through $\Gamma$-$K$, and a uniform field tilted from the
+vertical supplies these properties first at third order in its tangential component $H_t$:
+by symmetry $\Theta\propto H_nH_t^3\cos3\varphi$, where $H_n$ is the normal component and
+$\varphi$ the azimuth of $H_t$ measured from a reciprocal lattice vector. We have not computed
+the coefficient.
+
+\emph{Losses.} The two losses of the wall mode depend on different properties of the system.
+The radiative width is set by the wall: relative to the gap it is quadratic in the mass for a
+step and falls exponentially with the width of a smooth wall
+[Eqs.~\eqref{eq:width} and \eqref{eq:sharp}]. The viscous width is set by the liquid,
+$Q_{\rm top}\propto\sigma^{3/4}\rho^{1/4}/\eta$ at a given state. A template wall has a
+width of a few $1/\kc$ (Sec.~\ref{sec:walls}), comparable to the inverse of the momentum
+mismatch, so that its radiative width lies between the values of the step and of the smooth
+wall. At the viscosity of water the viscous width is already comparable to the step value
+(Sec.~\ref{sec:viscous}). The lifetime is then viscous, or shared between the two losses for
+the sharpest walls, and a mode that travels ten times its width requires a viscosity near
+that of water for the constants used above (Table~\ref{tab:states}).
+
+\emph{Limits.} We have treated a deep layer and a linear magnetization. The template enters as
+a pressure on the surface and not as a field with its own magnetostatic problem. The
+projected gap and the radiative width were computed for $\chi=0.5$ only. The walls at finite
+amplitude are treated in an envelope description built from the bulk operators of the two
+domains; we have not computed a nonlinear equilibrium that contains a wall, and the profile of
+$\Theta$ across a template wall at finite amplitude is not determined here. The walls $A$ and
+$B$ of the leading-order supercell (Fig.~\ref{fig:walls}) have not been identified one to one
+with the two walls of Fig.~\ref{fig:leak}. Finally $\Theta$ is itself a dynamical variable of
+the pattern with its own frequency~\cite{paperI}; we have taken it as static.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-\todo{W4.}
+The triad phase of a hexagonal Rosensweig pattern is a Dirac mass for the surface waves on
+it. At leading order the mass is the flux $\Theta$ through the triangle of the three waves at
+$K$, with the gap $2\sqrt3\,t\sin(\Theta/3)$ proportional to the pattern amplitude, and a
+template with about a hundredth of the magnetic pressure sets it. On nonlinear equilibria we find the mass
+larger, by the mixing of a second triplet that carries a phase of the same sign, and the wall
+between $+\Theta$ and $-\Theta$ carries a valley-locked mode that is bound on part of the gap
+and a narrow resonance elsewhere. Its radiative width is controlled by the width of the wall
+and its lifetime, for walls wider than the pattern wavelength, by viscosity. The mass of this
+wave crystal is a variable of the pattern that a field can set, reverse, and vary in space,
+with no change of the structure that carries the waves.
 
 \begin{acknowledgments}
 \todo{Acknowledgments, funding, AI statement, and data availability: to be supplied.}
@@ -748,8 +852,9 @@ uncertainty of the widths of step walls at $10\%$.
 lattice periods give frequencies of the six wall states at $k_y=K_y$ that agree within
 $9\times10^{-5}$ in $\omega^2$, $1.2\%$ of the gap.
 
-\emph{Code and data.} \todo{Repository address, version tag, and the list of scripts per figure
-and table (README of the repository) go into the data availability statement.}
+\emph{Code and data.} The scripts and data files that produce every figure and table are in
+the repository \url{https://github.com/cywon-commits/rosensweig-wave-crystal}; its README lists
+the script for each of them. \todo{Version tag of the submitted state.}
 
 \bibliography{refs}
 
