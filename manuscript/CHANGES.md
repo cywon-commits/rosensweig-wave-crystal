@@ -1,5 +1,16 @@
 # Paper II manuscript: change log
 
+## 2026-12-23 (second entry): figure decisions, vector figures, Appendixes B and C (W3b)
+
+Author's decisions: the four two-column figures stay as they are (1B); Fig. 3 is set across two columns (2B).
+All five figures are now included as vector PDF at their natural size (5.8 to 6.6 in wide, type as drawn, 7 to 9 pt),
+written by make_paper_figures.py and make_fig5.py with TrueType (Type 42) fonts; no Type 3 fonts. Content of the
+figures unchanged. Appendix B (six-wave reduction: Schur complement, bonds, C3 sectors, action of the mirror times
+time reversal, meaning of the entries of Table II) and Appendix C (residuals, grid, sampling of the projected
+bands, harmonics and derivative in the radiative width, supercells) are written. Table II caption corrected: the
+phases are those of the stiffness matrix, and the contributions are the splittings with one kind of bond phase kept.
+No calculation changed.
+
 ## 2026-12-23: stage W3 draft
 
 Key sentence K1 with the second sentence as revised on 2026-12-23 (radiative width below a tenth of the gap for a

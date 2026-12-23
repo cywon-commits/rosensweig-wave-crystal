@@ -122,7 +122,8 @@ $6R\cos[(2\pi\pm\Th)/3]$. For $\Th>0$ the deeper hollow is the one displaced fro
 $+\bm G_j$. We use this to name the walls of Sec.~\ref{sec:walls}.
 
 \begin{figure*}
-\includegraphics[width=0.95\textwidth]{fig1_patterns_bz.png}
+\centering
+\includegraphics{../figures/fig1_patterns_bz.pdf}
 \caption{\label{fig:patterns}The triad phase $\Th$ turns the lattice of spikes into triangles
 and into the lattice of pits, and it threads the triangle that three Bragg-coupled waves form at
 $K$. (a)--(c) Pattern $\zeta_0$ of Eq.~\eqref{eq:zeta0} for $\Th=0$, $\pi/2$, and $\pi$, with a
@@ -223,7 +224,8 @@ $\Delta_{\rm low}(\Th)=\Delta_{\rm up}(\pi-\Th)$, which holds at first order bec
 $\zeta_0\to-\zeta_0$ is then equivalent to $\Th\to\Th+\pi$, is lost at the next order.
 
 \begin{figure*}
-\includegraphics[width=0.9\textwidth]{fig2_bands.png}
+\centering
+\includegraphics{../figures/fig2_bands.pdf}
 \caption{\label{fig:bands}The triad phase opens the Dirac point at $K$, at leading order and on
 nonlinear equilibria. (a),(b) Bands of the first-order plane-wave problem along
 $\Gamma$-$M$-$K$-$\Gamma$ for $\kc R=0.01$, $\mu_r=2$, $\eps=0$, at $\Th=0$ and $\Th=\pi/2$;
@@ -234,15 +236,16 @@ lines join them in order of the eigenvalue. The template pins the two phonon bra
 $\Gamma$.}
 \end{figure*}
 
-\begin{figure}
-\includegraphics[width=\columnwidth]{fig3_gap_theta.png}
+\begin{figure*}
+\centering
+\includegraphics{../figures/fig3_gap_theta.pdf}
 \caption{\label{fig:gaps}The gaps at $K$ follow the flux law at small amplitude, and nonlinear
 equilibria exceed it. (a) Gaps of the first-order plane-wave problem in units of $2\sqrt3\,t$
 for three amplitudes (symbols) and Eq.~\eqref{eq:gaps} (lines); $\mu_r=2$, $\eps=0$. (b) Upper
 gap of nonlinear template-driven hexagons divided by Eq.~\eqref{eq:gaps} evaluated at the
 measured amplitude, for $\chi=0.5$ and $\chi=1$; $18\times18$ grid. No error bars: deterministic
 eigenvalues.}
-\end{figure}
+\end{figure*}
 
 \subsection{Valley Chern numbers}
 
@@ -396,8 +399,9 @@ of Table~\ref{tab:winding} is numerical only.
 
 \begin{table}[t]
 \caption{\label{tab:winding}The Dirac mass as a sum of windings. Phases of the bonds of the
-six-wave reduction at $K$, per unit $\Th$, for the upper doublet, and contributions of the
-bonds to the splitting per unit $\Th$. The lowest-order phases are those of a single path.
+stiffness matrix of the six-wave reduction at $K$, per unit $\Th$, for the upper doublet, and
+splitting per unit $\Th$ when only the phase of one kind of bond is kept
+(Appendix~\ref{app:six}). The lowest-order phases are those of a single path.
 $18\times18$ grid.}
 \begin{ruledtabular}
 \begin{tabular}{lcccc}
@@ -472,7 +476,8 @@ mismatch $1/\Delta k$ of Sec.~\ref{sec:walls}\,C: such walls lie between the ste
 wall considered there.
 
 \begin{figure*}
-\includegraphics[width=0.85\textwidth]{fig4_wall_modes.png}
+\centering
+\includegraphics{../figures/fig4_wall_modes.pdf}
 \caption{\label{fig:walls}A wall where the triad phase changes sign carries one mode per
 valley, of width $v/m$. First-order plane-wave problem, $\kc R=0.01$, $\mu_r=2$, $\eps=0$,
 $\Th_0=\pi/2$, supercell of 32 [40 in (c),(d)] lattice periods with two walls. (a) High and low
@@ -502,7 +507,8 @@ with the edge and stays in the continuum throughout the gap. Outside the bound s
 wall mode is a resonance.
 
 \begin{figure*}
-\includegraphics[width=0.85\textwidth]{fig5_bound_and_leakage.png}
+\centering
+\includegraphics{../figures/fig5_bound_and_leakage.pdf}
 \caption{\label{fig:leak}The wall mode is bound on part of the gap of one wall and radiates
 weakly elsewhere. Nonlinear hexagons, $\chi=0.5$, $18\times18$ grid. (a) Bands along $k_x$ at
 $k_y=K_y$ for $\Th=0.39$ (red: the two bands of the Dirac doublet); the continuum at the energy
@@ -673,25 +679,77 @@ and the sign $s$ follow from these three matrices.
 \section{Reduction to six waves at $K$}
 \label{app:six}
 
-At $K$ the plane waves of the two shortest lengths, $\kappa$ and $2\kappa$, form two triplets.
-Let $P$ project on these six waves and $Q=1-P$. The eigenvalue problem of Eq.~\eqref{eq:bloch},
-written as $U''c=\lam\,\rho\,G^{-1}c$, reduces exactly to
+At $K$ the plane waves of the two shortest lengths form two triplets, $\bm a_i$ with
+$|\bm a_i|=\kappa$ and $\bm b_i=-2\bm a_i$ with $|\bm b_i|=2\kappa$ ($i=1,2,3$). Let $P$ project
+on these six waves and $Q=1-P$. The eigenvalue problem of Eq.~\eqref{eq:bloch}, written as
+$Dc=0$ with $D=U''-\lam\,\rho\,G^{-1}$, reduces exactly to
 \begin{equation}
-\big[D_{PP}-D_{PQ}\,D_{QQ}^{-1}\,D_{QP}\big]c_P=0,
+\big[D_{PP}-D_{PQ}\,D_{QQ}^{-1}\,D_{QP}\big]c_P=0 .
+\label{eq:schur}
 \end{equation}
-with $D=U''-\lam\,\rho\,G^{-1}$, which we evaluate at the energy of the doublet. \todo{W3b: write the reduction with both operators in full, define $s_a$, $s_b$,
-$c_\pm$, $c'$ as its matrix elements, and state the action of the mirror times time reversal.}
-The reduced levels agree with the full bands ($0.0572$ against $0.0572$ for the splitting per
-unit $\Th$ at $\chi=0.5$, $0.1535$ against $0.1551$ at $\chi=1$, at the smallest $\Th$).
+The three upper and the three lower pattern levels at $K$ form two groups that are narrow
+compared with their distance from all other levels, and we linearize Eq.~\eqref{eq:schur} in
+$\lam$ about the center of each group. This gives a $6\times6$ stiffness and a $6\times6$
+inertia matrix for each group.
+
+With the origin at a threefold axis of the template both matrices are invariant under the
+cyclic permutation of $i$, and each is specified by two diagonal elements and five bonds,
+\begin{equation}
+s_a=X_{a_i,a_{i+1}},\ s_b=X_{b_i,b_{i+1}},\ c_\pm=X_{a_i,b_{i\pm1}},\ c'=X_{a_i,b_i},
+\end{equation}
+where $X$ stands for either matrix. In the sector in which the rotation $C_3$ has the
+eigenvalue $w^n$, $w=e^{2\pi i/3}$, the problem is $2\times2$ with the diagonal elements
+$X_{aa}+2\,{\rm Re}(s_aw^n)$ and $X_{bb}+2\,{\rm Re}(s_bw^n)$ and the off-diagonal element
+$c'+c_+w^n+c_-w^{-n}$. The sector $n=0$ contains the singlets and the sectors $n=\pm1$ the two
+members of each doublet; the splitting of a doublet is the difference of the levels of the
+sectors $n=+1$ and $n=-1$, which vanishes when all bonds are real.
+
+At $\Th=0$ the mirrors through $\Gamma$-$K$ make all bonds real. At $\Th\neq0$ the remaining
+antiunitary symmetry, a mirror through $\Gamma$-$M$ times time reversal, maps $\bm a_i\to\bm a_i$
+and $\bm b_i\to\bm b_i$ for one $i$ and exchanges the other two. It keeps $c'$ real and
+requires $c_-=c_+^*$, and it leaves the phases of $s_a$, $s_b$, and $c_+$ free. These are the
+phases of Table~\ref{tab:winding}. Table~\ref{tab:winding} lists them for the stiffness matrix; the bonds of the inertia matrix
+have phases of their own. The contributions to the splitting in that table are the splittings
+that remain when the phase of one kind of bond is kept, in both matrices, and the others are
+set to zero.
+
+The reduced levels agree with the full bands: the splitting per unit $\Th$ is $0.0572$ in both
+for $\chi=0.5$, and $0.1535$ against $0.1551$ for $\chi=1$, at the smallest $\Th$ computed
+($0.006$ and $0.001$).
 
 \section{Numerical details}
 \label{app:numerics}
 
-\todo{W3b: grid convergence of the Dirac masses ($18\times18$ against $24\times24$); residuals
-of the static solutions ($5\times10^{-12}$); equality of the spectra of the $+\Th$ and $-\Th$
-states; spacing of $k_x$ in the projected bands (21 points, 11 for $|q_y|>0.06$) and in the
-derivative $\partial\lam_c/\partial k_x$ (0.04 for three of the five states); supercell sizes of
-the first-order problem; list of scripts per figure and table.}
+\emph{Static states.} The residual of the discretized equilibrium equations is below
+$5\times10^{-12}$ for all template-driven states. The states with $\Th_h=+\pi/2$ and $-\pi/2$
+have triad phases of equal magnitude and the same amplitude, and their Bloch operators have the
+same levels at $K$ to the five digits printed, as $C_2T$ requires.
+
+\emph{Grid.} The splitting of the upper doublet per unit $\Th$ is $0.0565$ ($\chi=0.5$) and
+$0.155$ ($\chi=1$) on both the $18\times18$ and the $24\times24$ grid. For $\chi=1$ the order
+of the two lower levels at $\Th=0$ differs between the two grids; the labels by the eigenvalue
+of $C_3$ make the assignment of the doublets independent of the order. All results on the lower
+group and all results for $\chi=1$ beyond the mass of the upper doublet are to be read with
+this limitation.
+
+\emph{Projected bands.} At fixed $k_y$ the bands were sampled at 21 values of $k_x$ in
+$[0,\kc/2]$ for $|q_y|\le0.06\,\kc$ and at 11 values for $|q_y|=0.08\,\kc$ and $0.10\,\kc$.
+Because the band edges lie at $k_x=0$ and $\kc/2$, both of which are sampled, the ranges of
+Fig.~\ref{fig:leak}(b) do not depend on the spacing.
+
+\emph{Radiative width.} The harmonics $p_n$ were summed over all $n$ that the grid resolves
+($-9\le n\le8$); restricting the sum to $|n|\le3$ changes the width of a step wall by less than
+$7\%$. The derivative $\partial\lam_c/\partial k_x$ is a centered difference with a spacing of
+$0.027\,\kc$ or less for $\Th=0.24$ and $0.39$ and of $0.04\,\kc$ for the other three states,
+and the widths are interpolated in $\lam_c$ to the gap center. We estimate the resulting
+uncertainty of the widths of step walls at $10\%$.
+
+\emph{First-order problem.} Plane waves with $|\bm k|<1.8\,\kc$; supercells of 24, 32, and 40
+lattice periods give frequencies of the six wall states at $k_y=K_y$ that agree within
+$9\times10^{-5}$ in $\omega^2$, $1.2\%$ of the gap.
+
+\emph{Code and data.} \todo{Repository address, version tag, and the list of scripts per figure
+and table (README of the repository) go into the data availability statement.}
 
 \bibliography{refs}
 

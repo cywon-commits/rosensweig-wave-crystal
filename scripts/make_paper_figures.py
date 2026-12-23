@@ -18,7 +18,7 @@ from _common import DATA, FIG
 from wavecrystal import model as M
 from wavecrystal import supercell as SC
 
-plt.rcParams.update({'font.size': 9, 'axes.labelsize': 9, 'axes.titlesize': 8.5, 'xtick.labelsize': 7,
+plt.rcParams.update({'pdf.fonttype': 42, 'ps.fonttype': 42, 'font.size': 9, 'axes.labelsize': 9, 'axes.titlesize': 8.5, 'xtick.labelsize': 7,
                      'ytick.labelsize': 7, 'legend.fontsize': 7, 'axes.spines.top': False,
                      'axes.spines.right': False, 'savefig.dpi': 400, 'savefig.bbox': 'tight',
                      'legend.frameon': False, 'axes.titlelocation': 'left', 'pdf.fonttype': 42,
@@ -277,5 +277,6 @@ if __name__ == '__main__':
         f, name = FIGS[k]
         fig = f()
         fig.savefig(FIG / name)
+        fig.savefig((FIG / name).with_suffix('.pdf'))  # vector copy for the manuscript (rasterized maps at 400 dpi)
         plt.close(fig)
         print('saved', FIG / name)

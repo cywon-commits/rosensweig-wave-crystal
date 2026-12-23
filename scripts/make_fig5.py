@@ -14,7 +14,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from _common import DATA, FIG
 
-STYLE = {'font.size': 9, 'axes.labelsize': 9, 'axes.titlesize': 9, 'xtick.labelsize': 7, 'ytick.labelsize': 7,
+STYLE = {'pdf.fonttype': 42, 'ps.fonttype': 42, 'font.size': 9, 'axes.labelsize': 9, 'axes.titlesize': 9, 'xtick.labelsize': 7, 'ytick.labelsize': 7,
          'legend.fontsize': 8, 'axes.spines.top': False, 'axes.spines.right': False, 'savefig.dpi': 400,
          'savefig.bbox': 'tight', 'legend.frameon': False, 'axes.titlelocation': 'left', 'axes.titleweight': 'regular'}
 RED, BLUE, GREY, DARK = '#B2182B', '#2166AC', '0.62', '0.25'
@@ -142,4 +142,5 @@ if __name__ == '__main__':
     fig, info = fig5()
     out = sys.argv[1] if len(sys.argv) > 1 else FIG / 'fig5_bound_and_leakage.png'
     fig.savefig(out)
+    fig.savefig(pathlib.Path(out).with_suffix('.pdf'))  # vector copy for the manuscript
     print('saved', out, json.dumps(info))
