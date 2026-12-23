@@ -34,6 +34,43 @@ Companion: `rosensweig-lattice-dynamics` (Paper I, phonons of the spike lattice)
 | Template walls | width 1.5–4.5/k_c ≪ ξ (sharp-wall regime) | 07 | numerically checked |
 | Viscous damping | Q_top = ℓ_damp/ξ = (half gap in ω)/(2ν⟨k²⟩) ∝ k_cR sin(Θ/3)/ν̃ | 08 | leading order |
 
+### Nonlinear Θ ≠ 0 equilibria (full magnetostatic free-surface solver of Paper I, M = M_c, real amplitude)
+
+χ = 0.5 (k_cR₀ = 0.084) and χ = 1 (k_cR₀ = 0.155); template p_h = H Σⱼ cos(Gⱼ·x + π/6). N = 18, checked at N = 24.
+
+| Result | χ = 0.5 | χ = 1 | Script |
+|---|---|---|---|
+| Θ/Θ_reduced at small H (γ_eff vs 3β) | 1.13 (0.53 vs 0.60) | 1.43 (0.70 vs 1.00) | 09, 11 |
+| Θ reached at the largest H; R/R₀ there | 0.67; 2.2 | 0.89; 2.7 | 09 |
+| Upper-doublet (wall-gap) Dirac splitting / Θ, Θ → 0 | 0.0565 (N = 24: 0.0565) | 0.155 (N = 24: 0.155) | 11 |
+| Two-triplet formula (Paper I notes 6.4), b–b flux 2Θ | 0.0587 | 0.214 | rld kpoint_dirac |
+| Single-triplet O(R) | 0.0236 | 0.0638 | model |
+| Lower-doublet splitting / Θ (formula) | 0.0061 (0.0127) | 0.0033 (0.032) | 11 |
+| Phase of the 2G harmonic / Θ (product rule 2/3) | 0.39 | 0.15 | — |
+| Fitted b–b flux coefficient f (2 at leading order) | 1.59 (fits both doublets) | 1.15 (upper still 0.188) | 11 |
+| Dirac velocity dω²/dq of the upper doublet (O(R): 0.155) | 0.134 | 0.090 | 09 |
+| ξ = v/m in 1/k_c, O(R) at the same R in brackets | 19 (57) at Θ = 0.18 | 4.6 (18) at Θ = 0.23 | 11 |
+| Q_top at η = 5 mPa·s (η = 2 mPa·s: × 2.5), Θ = 0.4–0.7 | 1.0–1.9 | 1.0–1.5 | 11 |
+| Berry flux of the upper doublet, Θ = 0.24, \|q−K\| ≤ 0.05 / 0.1 | +0.084, −0.050 / +0.156, −0.099 (massive Dirac ±0.083 / ±0.198) | — | 10 |
+
+The C₃ label of each K level (eigenvalue e^{2πin/3} about the template's C₃ centre) identifies the doublet
+members through level crossings; the lower doublet of χ = 1 changes the sign of its mass near Θ ≈ 0.66.
+
+### Where the Θ phases of the two-triplet theory come from (scripts 12, 13)
+
+- Exact Schur reduction of the Θ ≠ 0 operators to the six K plane waves (script 12) reproduces the splittings
+  (χ = 0.5: 0.0572 vs 0.0572; χ = 1: 0.1535 vs 0.1551 at the smallest Θ). The antiunitary symmetry σ_v·T keeps
+  a_i–b_i bonds real and c₋ = c₊*; what is left are the phases of s_a, s_b, c₊ in K and in M separately.
+  Splitting budget (χ = 0.5, upper): s_a 0.023, s_b 0.005, c± 0.029 per Θ; χ = 1: 0.042, 0.043, 0.069.
+- K and M bonds carry different phases, and neither equals the lowest-order value (1/3, −2/3, 1/3 per Θ) that the
+  6.4 formula uses: χ = 0.5 upper K (0.52, −0.30, 0.47), M (0.27, 0.39, −0.03); χ = 1 upper K (0.83, 0.05, 0.57),
+  M (−0.12, −0.84, 0.09).
+- Winding rule (script 13): a bond is a sum of paths whose phase is wΘ/3, with w fixed mod 3 by the momentum
+  transfer (a–a, a–b first shell: w = 1, −2, …; b–b: 2, −1; a_i–b_i: 0). Re-phasing the O(R²) operators of the
+  Θ = 0 crystal by this rule gives the upper splitting 0.0584–0.0590 vs exact 0.0586 (χ = 0.5, Θ = 0.019);
+  keeping only the w = 1 vertex gives 0.0425. The O(R²) truncation already misplaces the lower group at Θ = 0
+  (χ = 0.5) and diverges at χ = 1 (k_cR = 0.155), so there only the exact reduction applies.
+
 ## Reproduce
 
 ```bash
@@ -51,14 +88,73 @@ python make_figures.py
 cd .. && python -m pytest tests
 ```
 
+Nonlinear part (Paper I solver, `pip install -r requirements-nonlinear.txt`, or `PYTHONPATH=<rld checkout>/src`):
+
+```bash
+cd scripts
+python 09_nonlinear_theta.py 0.5 18 12       # ~10-20 min each
+python 09_nonlinear_theta.py 1.0 18 12
+python 09_nonlinear_theta.py 0.5 24 14 1e-4,2.346e-4,5.506e-4,1.292e-3 noslope   # convergence, ~25 min
+python 09_nonlinear_theta.py 1.0 24 14 1e-4,3.022e-4,9.132e-4,2.759e-3 noslope
+python 10_nonlinear_chern.py 0.5 18 12 7.114e-3 0.05,0.1,0.2 16                 # ~30 min
+python 11_nonlinear_qtop.py 24 && python 11_nonlinear_qtop.py 18                 # seconds
+python 12_kpoint_phases.py 0.5 18 12 1e-4,3e-4,1e-3                             # ~2 min each
+python 12_kpoint_phases.py 1.0 18 12 1e-4,3e-4,1e-3
+python 13_winding_model.py 0.5 18 12 3e-4 && python 13_winding_model.py 1.0 18 12 3e-4
+python 14_band_path.py orm && python 14_band_path.py nl 0.5 18 12 1.669e-2      # Gamma-M-K-Gamma bands, ~17 min
+python 15_gap_vs_theta.py && python make_paper_figures.py
+python make_fig_nonlinear.py
+```
+
 | Figure | Data | Command |
 |---|---|---|
 | `figures/fig_theta_wall_valley.png` | valley_chern_*.csv, envelope_walls.npz, wall_supercell.npz | `python scripts/make_figures.py` |
 | `figures/fig_limits_template.png` | limits_beta_correction.csv, theta_susceptibility.csv, gap_universal.csv | same |
 | `figures/fig_wall_profile_damping.png` | wall_stiffness.csv, wall_profiles.npz, viscous_damping.csv | same |
+| `figures/fig_nonlinear_dirac.png` | nonlinear_dirac_*.csv, nonlinear_theta_*_N24.npz, nonlinear_chern_*.npz | `python scripts/make_fig_nonlinear.py` |
+| `figures/fig1_patterns_bz.png` … `fig4_wall_modes.png` (paper Figs. 1–4) | bands_path_orm.npz, bands_path_nl_chi0.5_N18.npz, gap_vs_theta.csv, nonlinear_dirac_*.csv, wall_supercell.npz | `python scripts/make_paper_figures.py` |
 
 ## Layout
 
 `src/wavecrystal/` model, supercell, envelope (K-valley three-wave model), chern, amplitude (template equations),
-wall (1D phase-field Θ walls) · `scripts/` one script per result · `data/` outputs (CSV, NPZ) ·
+wall (1D phase-field Θ walls), nonlinear (template-driven Θ ≠ 0 equilibria on Paper I's solver) · `scripts/` one script per result · `data/` outputs (CSV, NPZ) ·
 `figures/` · `tests/` regression checks of the analytic results · `manuscript/`.
+
+### Paper figures (scripts 14, 15, make_paper_figures.py)
+
+Fig. 1 patterns at Θ = 0, π/2, π and the K triplet; Fig. 2 Γ–M–K–Γ bands (O(R) model at k_cR = 0.01 and nonlinear
+χ = 0.5 equilibria at Θ = 0 and 0.39); Fig. 3 K gaps vs Θ; Fig. 4 template layout and wall modes.
+Nonlinear bands (χ = 0.5, N = 18): the template pins the two Goldstone phonons at Γ to ω² = 0.052 and opens a gap
+of 0.011 between the lower and upper pattern triplets along the path. The upper Dirac gap at K (0.219–0.257 at
+Θ = 0.39) is a local gap: the next band comes down to 0.192 at Γ, so wall modes rely on k_y conservation
+(K and Γ project to different k_y for a wall along y), as for the tilted projected gap of the O(R) model.
+
+### k_y-projected gap of the nonlinear bands (script 16, make_fig_projected.py)
+
+Wall along y (normal along G₁), χ = 0.5, N = 18, k_x sampled at 21 points in [0, k_c/2]; `data/projected_gap_summary.csv`.
+At Θ = 0.39 the upper Dirac gap at K is 0.038 locally (0.219–0.257), but band 5 comes down to 0.219 at k_x = 0 on
+the same k_y line, so the projected gap is −0.0004 at q_y = 0. It is tilted: −0.006 at q_y = −0.06, +0.004, +0.009,
++0.014 at q_y = +0.02, +0.04, +0.06 (mirror image in the K′ valley). At Θ = 0.24 and Θ = 0 it is closed at q_y = 0
+(−0.012, −0.011). The lower Dirac gap is closed everywhere (−0.010 to −0.022). Open projected gaps at Θ = 0.39,
+q_y = 0: bands 2|3 +0.007, 3|4 +0.035, 5|6 +0.014. So at this amplitude a wall mode is a true bound state only in the
+lower part of the Dirac gap at q_y > 0; elsewhere it overlaps the k_x ≈ 0 continuum of band 5 (momentum mismatch
+k_c/2) and can leak. A nonlinear wall supercell would be needed for the leakage rate.
+
+### Leakage of the wall mode: symmetry and golden-rule estimate (script 17)
+
+No new band calculation; inputs are the projected bands of script 16 (`data/leakage_estimate.csv`, `.json`).
+Symmetry of a wall along y centred on a mirror line: translations along y (k_y), M_x combined with Θ → −Θ (keeps
+k_y), M_y (k_y → −k_y), time reversal. K and K′ project to different k_y, so the valley is conserved exactly; the
+wall mode is an M_x eigenstate whose eigenvalue is its chirality; the two walls (Θ: + → − and − → +) are not related
+by symmetry and carry opposite chirality at K. No symmetry forbids coupling to the continuum. M_yT makes the bulk
+bands even in k_x at fixed k_y, so band edges sit at k_x = 0 and k_c/2: the continuum that enters the gap is the
+upper Dirac band itself (band 5) at k_x = 0, half a period from K, with edge slope dω²/dq_y = +0.175 > v = 0.134.
+Hence only the wall whose K mode has negative slope has a bound segment, for q_y > q* ≈ 0.06 (out to 0.14).
+Elsewhere the mode is a resonance. With the coupling w Θ(x) e^{−iΔk x} between the doublet and a parabolic band
+E_e + α k_x², the full width in ω² at detuning δ above the edge is γ = (wΘ₀)² |T(Δk)|² / √(αδ), T the Fourier
+transform of (Θ/Θ₀) × envelope. Sharp wall: |T|² = 4Δk²ξ³/(1 + Δk²ξ²)², so γ/gap ≈ 2r²m²/(Δk² v √(αδ)) ∝ Θ²
+(w = r m/Θ, r of order one not computed). Wall smoothed over ξ: |T|² = (π²Δk²ξ³/2) sech²(πΔkξ/2), exponentially
+small. Numbers at mid gap (r = 1): Θ = 0.39 (Δk ξ = 2.9): γ/gap = 0.12 sharp, 0.006 smooth; Θ = 0.24 (Δk ξ = 5.0):
+0.053 and 2×10⁻⁵. The viscous width at η = 5 mPa s is about the gap itself (Q_top ≈ 1), so leakage is the smaller
+loss unless r ≳ 3. Not done: r from the bulk matrix element or a wall supercell; the formula fails within
+δ ≲ γ of the band edge.
