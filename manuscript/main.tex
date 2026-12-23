@@ -43,13 +43,16 @@ set by viscosity unless the wall is sharper than the pattern wavelength.
 \label{sec:intro}
 
 Waves in a medium with the symmetry of the hexagonal lattice have Dirac points at the corners
-$K$ and $K'$ of the Brillouin zone. A perturbation that removes the twofold rotation and keeps
-the threefold one gives the Dirac point a mass~\cite{semenoff1984}, the Berry curvature of
+$K$ and $K'$ of the Brillouin zone. A perturbation that keeps the threefold rotation and removes
+the symmetries that protect the degeneracy, the inversion of a honeycomb
+lattice~\cite{semenoff1984} or the mirrors that map $K$ to itself, gives the Dirac point a
+mass, the Berry curvature of
 the split bands has opposite signs in the two valleys~\cite{xiao2007}, and a wall across
 which the mass changes sign binds modes that run in opposite directions in the two
 valleys~\cite{jackiw1976,martin2008}. Such valley modes have been observed for
 sound~\cite{lu2017}, proposed for light in silicon structures~\cite{ma2016}, and observed for
-gravity-capillary waves on water~\cite{laforge2019,makwana2020}. In these systems the
+gravity-capillary waves on water, in a hexagonal~\cite{laforge2019} and in a square
+structure~\cite{makwana2020}. In these systems the
 crystal is a fabricated structure, and the sign and size of the mass are set by its geometry.
 
 A pattern that a fluid forms by itself is a crystal of another kind. In a vertical magnetic
@@ -67,8 +70,8 @@ or of their Dirac points.
 A hexagonal pattern of three waves has one internal variable besides its amplitude and its two
 translations, the sum $\Theta$ of the three phases. Hexagons have $\Theta=0$ or $\pi$, and
 other values give patterns of triangular symmetry~\cite{golubitsky1984,hoyle2000}. A pattern
-with $\Theta\neq0,\pi$ has lost the twofold rotation and kept the threefold one, which is the
-reduction of symmetry that gives a Dirac point a mass. In contrast to the geometry of a
+with $\Theta\neq0,\pi$ has lost the twofold rotation and the mirrors that map $K$ to itself and has kept
+the threefold rotation, which is the reduction of symmetry that gives a Dirac point a mass. In contrast to the geometry of a
 fabricated crystal, $\Theta$ is a continuous variable of the pattern, and a weak static field
 with the periodicity of the pattern can set it. Magnetic forcing of a ferrofluid surface with
 a spatial modulation near the critical wavelength has been realized for
@@ -312,7 +315,7 @@ so that their Berry phases are these multiples of $\Th$; the constants follow fr
 limit $\Th\to0$. Equation~\eqref{eq:chern} separates two contributions. The half-integer is the
 Berry flux of the massive Dirac point, and the part linear in $\Th$ is the Aharonov-Bohm phase
 that the flux through the triangle leaves at $|\bm q|\gg t/|c|$. Numerical integration of the
-three-wave model reproduces Eq.~\eqref{eq:chern} within $0.003$ for 39 values of $\Th$, and the
+three-wave model reproduces Eq.~\eqref{eq:chern} within $0.003$ for 38 values of $\Th$, and the
 full first-order problem converges to it as $R\to0$.
 
 The valley Chern number is therefore not quantized, and its difference between a $+\Th$ and a
@@ -403,7 +406,7 @@ the value of Eq.~\eqref{eq:theta} at the measured amplitude. This corresponds to
 cubic coefficient of $0.53$ and $0.70$ in place of $3\beta=0.60$ and $1$: at the amplitude of
 real spikes, $\kc R=0.08$ and $0.16$, the quartic terms have reduced the stiffness of the triad
 phase. The template also raises the amplitude, by a factor of $2.2$ and $2.7$ at the largest
-$H$ (Table~\ref{tab:states}).
+$H$.
 
 Figure~\ref{fig:bands}(d)--\ref{fig:bands}(f) shows the bands for $\chi=0.5$. Without the
 template the crystal has the two phonon branches of Ref.~\cite{paperI}. The template breaks
@@ -475,6 +478,19 @@ measured $m$ and $v$.
 
 \subsection{One mode per valley}
 
+\begin{figure*}
+\centering
+\includegraphics{../figures/fig4_wall_modes.pdf}
+\caption{\label{fig:walls}A wall where the triad phase changes sign carries one mode per
+valley, of width $v/m$. First-order plane-wave problem, $\kc R=0.01$, $\mu_r=2$, $\eps=0$,
+$\Th_0=\pi/2$, supercell of 32 [40 in (c),(d)] lattice periods with two walls. (a) High and low
+regions of a template pressure across wall $B$. (b) Spectrum near $K_y$: states with more than
+$60\%$ of their weight at wall $A$ (circles) and wall $B$ (triangles), other states in gray.
+(c) Profile of the circled mode, averaged over $y$, and the decay $e^{-2|x|/\xi}$ with
+$\xi=v/m$. (d) Its real part on the pattern (contours: spike tips).}
+\end{figure*}
+
+
 Consider a wall along $y$ across which $\Th$ changes sign. Near $K$ the two bands of the
 doublet obey
 \begin{equation}
@@ -523,14 +539,18 @@ wall considered there.
 
 \begin{figure*}
 \centering
-\includegraphics{../figures/fig4_wall_modes.pdf}
-\caption{\label{fig:walls}A wall where the triad phase changes sign carries one mode per
-valley, of width $v/m$. First-order plane-wave problem, $\kc R=0.01$, $\mu_r=2$, $\eps=0$,
-$\Th_0=\pi/2$, supercell of 32 [40 in (c),(d)] lattice periods with two walls. (a) High and low
-regions of a template pressure across wall $B$. (b) Spectrum near $K_y$: states with more than
-$60\%$ of their weight at wall $A$ (circles) and wall $B$ (triangles), other states in gray.
-(c) Profile of the circled mode, averaged over $y$, and the decay $e^{-2|x|/\xi}$ with
-$\xi=v/m$. (d) Its real part on the pattern (contours: spike tips).}
+\includegraphics{../figures/fig5_bound_and_leakage.pdf}
+\caption{\label{fig:leak}The wall mode is bound on part of the gap of one wall and radiates
+weakly elsewhere. Nonlinear hexagons, $\chi=0.5$, $18\times18$ grid. (a) Bands along $k_x$ at
+$k_y=K_y$ for $\Th=0.39$ (red: the two bands of the Dirac doublet); the continuum at the energy
+of the gap center is $\Delta k\approx\kc/2$ away from $K$. (b) Ranges of the bands over $k_x$
+against $q_y$, and the wall modes of Eq.~\eqref{eq:jr} for the two walls, named by the change
+of $\Th$ along $+\bm G_1$; thick where the mode lies in the projected gap. (c) Radiative width
+at the gap center divided by the gap, for a step wall (filled circles: wall $-\to+$; open
+squares: wall $+\to-$) and for a wall of width $\xi$ (triangles; below the axis at the smallest
+$\Th$), from Eq.~\eqref{eq:width}; dotted: Eq.~\eqref{eq:sharp} with $r=0.9$. Red line: viscous
+width $1/Q_{\rm top}$ for $\rho=1324$~kg/m$^3$, $\sigma=0.059$~N/m, and a viscosity of
+1~mPa\,s.}
 \end{figure*}
 
 \subsection{The gap is local: bound segment and resonance}
@@ -552,21 +572,26 @@ is the wall across which $\Th$ increases along $+\bm G_1$. On the other wall the
 with the edge and stays in the continuum throughout the gap. Outside the bound segment the
 wall mode is a resonance.
 
-\begin{figure*}
-\centering
-\includegraphics{../figures/fig5_bound_and_leakage.pdf}
-\caption{\label{fig:leak}The wall mode is bound on part of the gap of one wall and radiates
-weakly elsewhere. Nonlinear hexagons, $\chi=0.5$, $18\times18$ grid. (a) Bands along $k_x$ at
-$k_y=K_y$ for $\Th=0.39$ (red: the two bands of the Dirac doublet); the continuum at the energy
-of the gap center is $\Delta k\approx\kc/2$ away from $K$. (b) Ranges of the bands over $k_x$
-against $q_y$, and the wall modes of Eq.~\eqref{eq:jr} for the two walls, named by the change
-of $\Th$ along $+\bm G_1$; thick where the mode lies in the projected gap. (c) Radiative width
-at the gap center divided by the gap, for a step wall (filled circles: wall $-\to+$; open
-squares: wall $+\to-$) and for a wall of width $\xi$ (triangles; below the axis at the smallest
-$\Th$), from Eq.~\eqref{eq:width}; dotted: Eq.~\eqref{eq:sharp} with $r=0.9$. Red line: viscous
-width $1/Q_{\rm top}$ for $\rho=1324$~kg/m$^3$, $\sigma=0.059$~N/m, and a viscosity of
-1~mPa\,s.}
-\end{figure*}
+\begin{table*}[t]
+\caption{\label{tab:states}Template-driven hexagons for $\chi=0.5$ at the critical field
+($18\times18$ grid). $R/R_0$: amplitude relative to the state without template
+($\kc R_0=0.084$); $m$, $v$: Dirac mass and velocity in units of $g\kc$ and $g$; $\xi=v/m$.
+Radiative widths $\gamma_r$ at the gap center, in units of the gap $2m$, from
+Eq.~\eqref{eq:width}: for a step of $\Th$ on the two walls (mean of the two operator orderings;
+range of the orderings for the wall $+\to-$) and for a wall of width $\xi$ (range over walls
+and orderings). $Q_{\rm top}$ for $\rho=1324$~kg/m$^3$, $\sigma=0.059$~N/m~\cite{boyer2009}, and 1~mPa\,s.}
+\begin{ruledtabular}
+\begin{tabular}{ccccccccccc}
+$\Th$ & $H$ & $R/R_0$ & Gap in $\omega^2$ & $m$ & $v$ & $\kc\xi$ &
+$\gamma_r/2m$, step, $-\to+$ & step, $+\to-$ & width $\xi$ & $Q_{\rm top}$ \\ \hline
+0.14 & 0.0030 & 1.18 & 0.1735--0.1832 & 0.0049 & 0.147 & 30.0 & 0.006 & 0.000--0.002 & $10^{-13}$--$10^{-12}$ & 2.2 \\
+0.24 & 0.0071 & 1.34 & 0.1891--0.2093 & 0.0101 & 0.171 & 16.9 & 0.028 & 0.016--0.018 & $10^{-7}$--$4\times10^{-7}$ & 4.6 \\
+0.31 & 0.0109 & 1.45 & 0.2016--0.2299 & 0.0141 & 0.193 & 13.7 & 0.049 & 0.033 & $2\times10^{-6}$--$9\times10^{-6}$ & 6.4 \\
+0.39 & 0.0167 & 1.59 & 0.2193--0.2574 & 0.0190 & 0.226 & 12.0 & 0.070 & 0.052--0.060 & $10^{-5}$--$5\times10^{-5}$ & 8.7 \\
+0.48 & 0.0256 & 1.76 & 0.2447--0.2938 & 0.0245 & 0.271 & 11.2 & 0.086 & 0.074--0.092 & $2\times10^{-5}$--$9\times10^{-5}$ & 11.2 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
 
 \subsection{Radiative width}
 
@@ -616,27 +641,6 @@ $r=0.9$ reproduces it within $10\%$ for $\Th\ge0.31$. Along the template branch 
 and with it $v$ grow together with $\Th$, so that the width rises faster than $\Th^2$ at small
 $\Th$ and more slowly at large $\Th$. For the other wall it is between $0.1\%$ and $9\%$. For a
 wall of width $\xi$ it is below $10^{-4}$ of the gap for all five states.
-
-\begin{table*}[t]
-\caption{\label{tab:states}Template-driven hexagons for $\chi=0.5$ at the critical field
-($18\times18$ grid). $R/R_0$: amplitude relative to the state without template
-($\kc R_0=0.084$); $m$, $v$: Dirac mass and velocity in units of $g\kc$ and $g$; $\xi=v/m$.
-Radiative widths $\gamma_r$ at the gap center, in units of the gap $2m$, from
-Eq.~\eqref{eq:width}: for a step of $\Th$ on the two walls (mean of the two operator orderings;
-range of the orderings for the wall $+\to-$) and for a wall of width $\xi$ (range over walls
-and orderings). $Q_{\rm top}$ for $\rho=1324$~kg/m$^3$, $\sigma=0.059$~N/m, and 1~mPa\,s.}
-\begin{ruledtabular}
-\begin{tabular}{ccccccccccc}
-$\Th$ & $H$ & $R/R_0$ & Gap in $\omega^2$ & $m$ & $v$ & $\kc\xi$ &
-$\gamma_r/2m$, step, $-\to+$ & step, $+\to-$ & width $\xi$ & $Q_{\rm top}$ \\ \hline
-0.14 & 0.0030 & 1.18 & 0.1735--0.1832 & 0.0049 & 0.147 & 30.0 & 0.006 & 0.000--0.002 & $10^{-13}$--$10^{-12}$ & 2.2 \\
-0.24 & 0.0071 & 1.34 & 0.1891--0.2093 & 0.0101 & 0.171 & 16.9 & 0.028 & 0.016--0.018 & $10^{-7}$--$4\times10^{-7}$ & 4.6 \\
-0.31 & 0.0109 & 1.45 & 0.2016--0.2299 & 0.0141 & 0.193 & 13.7 & 0.049 & 0.033 & $2\times10^{-6}$--$9\times10^{-6}$ & 6.4 \\
-0.39 & 0.0167 & 1.59 & 0.2193--0.2574 & 0.0190 & 0.226 & 12.0 & 0.070 & 0.052--0.060 & $10^{-5}$--$5\times10^{-5}$ & 8.7 \\
-0.48 & 0.0256 & 1.76 & 0.2447--0.2938 & 0.0245 & 0.271 & 11.2 & 0.086 & 0.074--0.092 & $2\times10^{-5}$--$9\times10^{-5}$ & 11.2 \\
-\end{tabular}
-\end{ruledtabular}
-\end{table*}
 
 \section{Viscous lifetime}
 \label{sec:viscous}
@@ -688,15 +692,17 @@ does not depend on the choice of origin. With $\Theta$ and the amplitude known, 
 is predicted without a free parameter, by Eq.~\eqref{eq:gaps} at leading order and by
 Table~\ref{tab:states} on the nonlinear states. For orientation we convert the state
 $\Theta=0.39$ of Table~\ref{tab:states} with $\rho=1324$~kg/m$^3$ and
-$\sigma=0.059$~N/m. The pattern wavelength is 13.4~mm, the gap at $K$ extends from 5.06 to
+$\sigma=0.059$~N/m, the constants of the aqueous ferrofluid of Ref.~\cite{boyer2009}. The pattern wavelength is 13.4~mm, the gap at $K$ extends from 5.06 to
 5.48~Hz, the wall mode is 26~mm wide, about two wavelengths, and travels at 3.3~cm/s. These
 numbers combine the dimensionless results for $\chi=0.5$ with the two constants and give
-orders of magnitude, not a prediction for a particular fluid.
+orders of magnitude, not a prediction for that fluid, whose initial susceptibility is
+$0.69$~\cite{boyer2009}.
 
 \emph{Setting $\Theta$.} The template that holds this state is a pressure of 0.46~Pa per
 Fourier component, against a magnetic pressure of 46~Pa at the critical field. For a flat
 surface this corresponds to a modulation of the field of the order of $10^{-3}$ of the
-critical field. The stripe forcing of Refs.~\cite{beetz2008,friedrich2011} is of this kind; a
+critical field. The stripe forcing of Refs.~\cite{beetz2008,friedrich2011} is of this kind, and the
+modulation of Ref.~\cite{beetz2008} was $5\%$ of the field; a
 template of hexagonal symmetry with a controlled phase has, to our knowledge, not been
 reported. A second route needs no template. The phase $\Theta$ is odd under the twofold
 rotation and under the mirrors through $\Gamma$-$K$, and a uniform field tilted from the
@@ -715,7 +721,9 @@ mismatch, so that its radiative width lies between the values of the step and of
 wall. At the viscosity of water the viscous width is already comparable to the step value
 (Sec.~\ref{sec:viscous}). The lifetime is then viscous, or shared between the two losses for
 the sharpest walls, and a mode that travels ten times its width requires a viscosity near
-that of water for the constants used above (Table~\ref{tab:states}).
+that of water for the constants used above (Table~\ref{tab:states}). The fluid of
+Ref.~\cite{boyer2009} is reported to have such a viscosity; the two fluids of
+Ref.~\cite{beetz2008} have $4.7$ and $120$~mPa\,s.
 
 \emph{Limits.} We have treated a deep layer and a linear magnetization. The template enters as
 a pressure on the surface and not as a field with its own magnetostatic problem. The

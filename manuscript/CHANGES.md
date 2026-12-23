@@ -62,3 +62,13 @@ laforge2019, makwana2020, golubitsky1984, hoyle2000, beetz2008.
 
 Open for the author: acknowledgments and funding; AI statement wording; version tag; source of the fluid
 constants (rho = 1324 kg/m^3, sigma = 0.059 N/m) to be cited; tilted-field coefficient not computed.
+
+## 2026-12-23 (check after W4): see CHECKS.md
+
+No calculation changed. Corrections:
+- Introduction: the symmetry statement now covers crystals in which a mirror, not inversion, protects the Dirac point
+  (found on reading lu2017 and laforge2019); makwana2020 is a square structure and is cited as such.
+- "39 values" of Theta -> 38 (count in data/valley_chern_3wave.csv).
+- Fluid constants now cited (boyer2009, read in full: rho, sigma, chi_i = 0.69, viscosity close to water).
+- Discussion: modulation of 5 % and viscosities of 4.7 and 120 mPa s from beetz2008 added.
+- Table order fixed (I, II, III); Fig. 4, Fig. 5, and Table III moved nearer to their mentions; three unused bib entries removed.
