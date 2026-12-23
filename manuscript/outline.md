@@ -35,7 +35,7 @@ triad phase: ... Kept as a section (C5), not as the key sentence: verified semi-
 | C6 | Why the mass is larger: in the exact reduction to the six K waves every coupling path carries the phase w Theta/3 with the winding w fixed mod 3 by the momentum transfer; the mass is the bond-weighted sum of windings, and the two-triplet mixing adds to the single-triplet term (0.023 + 0.005 + 0.029 at chi = 0.5) | proved (winding rule); numerically checked at chi = 0.5 | exact Schur reduction 0.0572 vs 0.0572; re-phased O(R^2) operators 0.0584-0.0590 vs 0.0586; the R expansion fails at chi = 1 (stated) | Sec. V, Table II |
 | C7 | A wall where Theta changes sign carries one mode per valley, of opposite direction on the two kinds of wall; width xi = v/m; the wall mode is an eigenstate of the wall mirror with eigenvalue equal to its chirality; valleys do not mix for a wall normal to G_1 (K and K' project to different k_y) | proved (envelope); numerically checked at O(R) | envelope model and full O(R) supercell, Theta_0 = pi/2, pi/6: xi 52.5 vs 52.3 and 39.9 vs 42.7; wall_*.csv | Sec. VI, Fig. 4 |
 | C8 | At real amplitude the Dirac gap is local: on the k_y line of K the upper Dirac band itself returns at k_x = 0 (band edges at k_x = 0, k_c/2 by M_yT). One kind of wall keeps a bound segment (q_y > 0.048 of a half-width 0.084 at Theta = 0.39); elsewhere the mode is a resonance | numerically checked (bulk); derived (wall) | projected bands, chi = 0.5, N = 18, Theta = 0, 0.24, 0.39; no nonlinear wall supercell | Sec. VI, Fig. 5 |
-| C9 | Radiative width: gamma = 2 Theta_0^2 |sum_n p_n T(dk + n k_c)|^2 / |d lambda_c/d k_x|; sharp wall gamma/gap proportional to Theta^2 (0.07 at Theta = 0.39, 0.027 at 0.24, ratio 2.6 = Theta^2); wall of width w: exp(-pi dk w), below 1e-4 for w = xi | derived; numerically checked (bulk matrix elements) | H_1 from the +Theta and -Theta equilibria reproduces m/Theta to 0.7 %; two operator orderings agree after the umklapp sum; no wall supercell | Sec. VI, Fig. 5, Appendix |
+| C9 | Radiative width: gamma = 2 Theta_0^2 |sum_n p_n T(dk + n k_c)|^2 / |d lambda_c/d k_x|; step wall: gamma/gap = 2 r^2 m^2/(dk^2 v sqrt(alpha delta)), Theta^2 at fixed amplitude; five states along the template branch: 0.006, 0.028, 0.049, 0.070, 0.086 at Theta = 0.14-0.48; wall of width w: exp(-pi dk w), below 1e-4 for w = xi | derived; numerically checked (bulk matrix elements) | H_1 from the +Theta and -Theta equilibria reproduces m/Theta to 0.7 %; two operator orderings agree after the umklapp sum; no wall supercell | Sec. VI, Fig. 5, Appendix |
 | C10 | Viscous lifetime: Q_top = (half gap)/(2 nu <k^2>) = 1.0-1.9 at eta = 5 mPa s for Theta = 0.4-0.7; decay length over width l_damp/xi = 0.19 at O(R); viscosity removes the non-localised in-gap branch four times faster than the wall mode | formula; numerically checked | O(R): formula 0.189 vs 0.187; nonlinear: script 11; Paper I impedance not re-derived on Theta != 0 states | Sec. VII |
 | C11 | The template pins the two Goldstone phonons at Gamma (omega^2 = 0.052 at H = 0.0167) and separates the lower and upper pattern triplets by 0.011 along Gamma-M-K-Gamma | numerically checked | one state, chi = 0.5, N = 18 | Sec. V, Fig. 2 |
 | C12 | A tilted field alone can produce Theta: B first appears in E1 x E2, so Theta is proportional to H_n H_t^3 cos 3 phi | symmetry only | coefficient not computed | one sentence in Discussion |
@@ -66,6 +66,16 @@ at 0.39), so xi = v/m is 16.9 and 12.0 (1/k_c) at Theta = 0.24 and 0.39, not 13.
 `nonlinear_dirac_chi0.5_N18.csv`, which uses the Theta = 0 velocity. "xi three to four times shorter than O(R)"
 becomes about two times. Q_top is not affected.
 
+## W2. Point for the author before W3 (2026-12-23)
+
+The last clause of K1, "so that its lifetime is set by viscosity", holds for eta of a few mPa s (Q_top about 1-2)
+and for any wall smoothed over a pattern wavelength or more. For a step wall in a fluid of 1 mPa s the two losses
+are comparable from Theta = 0.4 on (Table III). Proposed wording of the second sentence: "... and elsewhere a
+resonance whose radiative width is below a tenth of the gap for a step wall and exponentially smaller for a smooth
+one, so that its lifetime is set by viscosity unless the wall is sharper than the pattern wavelength."
+Also: Fig. 4 shows the O(R) walls A and B; their relation to the walls "- to +" and "+ to -" of Fig. 5 is fixed by
+the drawing (wall B: + to -), but the O(R) chirality has not been compared with the nonlinear one.
+
 ## W1. Open (stated as limits unless the author asks)
 
 - N2. One nonlinear wall supercell point to test the envelope treatment of C8-C9. Large calculation; optional if
@@ -94,10 +104,10 @@ wave community. Recommended: A, because C5-C9 rest on Paper I's solver and visco
 | Fig. 2 | Gamma-M-K-Gamma bands: O(R) model and nonlinear equilibria at Theta = 0 and 0.39; the Dirac point opens; pinned phonons | C2, C5, C11 | drawn (fig2_bands) |
 | Fig. 3 | Gaps against Theta: the sin(Theta/3) laws and the nonlinear masses, ratio 2.4 | C2, C5 | drawn (fig3_gap_theta; fig_nonlinear_dirac to merge as a panel) |
 | Fig. 4 | Template layout, Theta(H), wall modes and their profile | C4, C7 | drawn (fig4_wall_modes) |
-| Fig. 5 | Projected bands at K_y: where the wall mode is bound; radiative width against Theta for sharp and smooth walls, with the viscous width | C8, C9, C10 | panel (a) drawn (fig_projected_gap); panel (b) to draw from leakage_coupling_Th*.json |
-| Table I | Symmetry -> consequence (K little group, C2, T, mirrors of the wall) | C1, C7 | to write |
-| Table II | Bond phases and windings of the six-wave reduction; budget of the mass | C6 | data in kpoint_phases_*.json |
-| Table III | Numbers per state: chi, H, Theta, R, m, v, xi, gamma/gap, Q_top | C5, C9, C10 | data in nonlinear_dirac_*.csv, leakage_coupling_*.json |
+| Fig. 5 | Bands at K_y with the momentum mismatch; wall modes of the two walls on the projected bands, bound segment q_y = 0.048-0.084; radiative width (step wall, wall of width xi) and viscous width against Theta | C8, C9, C10 | drawn (fig5_bound_and_leakage, make_fig5.py) |
+| Table I | Symmetry -> consequence (K little group, C2, T, mirrors of the wall) | C1, C7 | drafted (tables.md) |
+| Table II | Bond phases and windings of the six-wave reduction; budget of the mass | C6 | drafted (tables.md) |
+| Table III | Numbers per state: H, Theta, R, m, v, xi, gamma/gap, Q_top | C5, C9, C10 | drafted (tables.md, make_table3.py) |
 
 ## W2. Section outline (one key sentence each)
 

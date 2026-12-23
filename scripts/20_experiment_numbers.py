@@ -34,7 +34,7 @@ for name, (rho, sig) in FLUIDS.items():
           f'M_c={Mc / 1e3:.2f} kA/m, nu~ per mPa s={nut(1e-3):.5f}')
     for r in rows:
         Th, H, Q5 = float(r['Theta']), float(r['H']), float(r['Qtop_eta5'])
-        if Th < 0.2:
+        if Th < 0.1:
             continue
         key = f'{Th:.2f}'
         st = dict(Theta=Th, H=H, template_pressure_Pa=H * P, dH_A_per_m=H / 4 * Mc, dB_microT=MU0 * H / 4 * Mc * 1e6,

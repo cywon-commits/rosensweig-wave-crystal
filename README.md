@@ -180,3 +180,12 @@ Dirac gap at Θ = 0.39 is 5.06–5.48 Hz, ξ = 26 mm, the template 0.46 Pa per F
 flat-surface estimate δH/M_c = H/4), and Q_top = 8.7 at 1 mPa s; Q_top ∝ σ^(3/4) ρ^(1/4)/η.
 The Dirac velocity grows with amplitude (0.134, 0.171, 0.226 at Θ = 0, 0.24, 0.39), so ξ = v/m is 16.9 and 12.0 at
 Θ = 0.24 and 0.39; the ξ column of `nonlinear_dirac_*.csv` uses the Θ = 0 velocity and is too short by 1.3–1.7.
+
+### Fig. 5 and the tables (make_fig5.py, make_table3.py)
+
+`figures/fig5_bound_and_leakage.png`: (a) bands at k_y = K_y with the mismatch Δk; (b) wall modes of the two walls on
+the projected band ranges, now computed to q_y = ±0.10 (`projected_chi0.5_N18_Th039_ext.npz`): the wall − → + is
+bound for q_y = 0.048–0.084 (ω² = 0.2193–0.2274); (c) radiative width over the gap for five states, Θ = 0.14–0.48
+(step wall 0.006, 0.028, 0.049, 0.070, 0.086; wall of width ξ below 10⁻⁴), with the viscous width at 1 mPa s.
+The step-wall width follows m²/(v Δk² |∂λ_c/∂k_x|), not a pure Θ² along the template branch, because v grows with
+the amplitude. `manuscript/tables.md`: Tables I–III.
