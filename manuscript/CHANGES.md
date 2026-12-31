@@ -78,3 +78,30 @@ No calculation changed. Corrections:
 Wording only: Sec. II B now states what golubitsky1984 contains (sum of phases separates hexagons at 0 and pi from
 triangles, regular triangles at pi/2); the two sentences that cite semenoff1984 say "energies of the two sublattices".
 jackiw1976 agrees with Eq. (17) as cited. hoyle2000 is the only reference still cited from its record alone.
+
+## 2026-12-31: second-order bond of the ring (revision proposal docs/paper2_revision_proposal.md, rosensweig-lattice-dynamics @ 82fbeef)
+
+New calculation (script 21_second_order_bond.py -> data/second_order_bond.json; first-order plane-wave problem of this repository):
+- Bond of the K ring at second order: t + t2 exp(-i Theta), t2 ~ R^2 < 0. t2/R^2 = -2.13, -5.32, -11.3 for mu_r = 1.5, 2, 3
+  at eps = 0, from the levels and from perturbation theory (they agree to 0.1 %). The proposal's values from the other
+  repository were -2.12, -5.31, -11.3.
+- Share of the path through the 2 kappa triplet: 89, 92, 95 %; the rest is the direct second-order term (Hermitian form).
+- 2|t2|/t = 88, 94, 97 beta k_c R: replaces the fitted "about 95 beta k_c R".
+
+Changes to the manuscript:
+- New Sec. III B "The bond at second order" with Eq. (gaps2); the sentence with "95 beta k_c R" in Sec. III A now points to it.
+- Sec. VI B: one sentence that identifies the mixing of the second triplet at small amplitude with t2 (path c_- c_+^*, phase -2 Theta/3).
+- Discussion, "What to measure": the Theta = 0 splitting is 3(t + t2); factor 1.7 on the nonlinear state chi = 0.5.
+
+Deviations from the proposal:
+- Eq. (gaps2). The proposal's forms (t - 2 t2) sin(Theta/3) and (t + 2 t2) sin((pi - Theta)/3) hold only near Theta = 0 and
+  near Theta = pi respectively; the second contradicts the splitting 3(t + t2) at Theta = 0. The expansion of the ring levels
+  to first order in t2 gives t sin(Theta/3) - t2 sin(2 Theta/3) and t sin(psi/3) + t2 sin(2 psi/3), psi = pi - Theta. These
+  agree with the first-order problem at k_c R = 0.005 within 0.3, 0.9, 2 % at Theta = 0.3, pi/2, 2.5; the proposal's forms are
+  off by up to 8 % (upper) and 11 % (lower) there. Eq. (gaps) is off by up to 25 % (the proposal said 22 %).
+- Factor 1.7: checked here. At Theta = 0, chi = 0.5, the six levels are 0.06615 (x2), 0.06980, 0.15770 (x2), 0.16207; the
+  singlet with weight 0.62 on the triplet a is 0.06980 (the other has 0.13). Splitting 0.0879 -> t + t2 = 0.0293;
+  slope 0.0565 -> t - 2 t2 = 0.0489; ratio 1.67.
+- Proposal item C (independent solver, 0.0559 and 0.157): NOT applied. The numbers are from a code outside this repository
+  and the way to cite it is the author's decision.
+- Fig. 3(a) (optional dotted line for Eq. (gaps2)): not changed.

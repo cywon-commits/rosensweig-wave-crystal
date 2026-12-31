@@ -268,11 +268,8 @@ Figure~\ref{fig:bands}(a)--\ref{fig:bands}(c) shows the bands of the full first-
 with all plane waves up to $|\bm k|=1.8\kc$, for $\Th=0$ and $\pi/2$, and
 Fig.~\ref{fig:gaps}(a) compares its gaps at $K$ with Eq.~\eqref{eq:gaps}. The numerical gaps
 approach both laws as $R\to0$, and the two lower levels are degenerate to machine precision at
-$\Th=\pi$. The deviation at finite amplitude is linear in $R$ with a slope proportional to
-$\beta$ (about $95\beta\,\kc R$ in relative terms); it is the second-order effect of the
-magnetic vertex and has opposite signs for the two gaps, so that the relation
-$\Delta_{\rm low}(\Th)=\Delta_{\rm up}(\pi-\Th)$, which holds at first order because
-$\zeta_0\to-\zeta_0$ is then equivalent to $\Th\to\Th+\pi$, is lost at the next order.
+$\Th=\pi$. The deviation at finite amplitude is linear in $R$, has opposite signs for the two
+gaps, and is derived in Sec.~\ref{sec:second}.
 
 \begin{figure*}
 \centering
@@ -297,6 +294,43 @@ gap of nonlinear template-driven hexagons divided by Eq.~\eqref{eq:gaps} evaluat
 measured amplitude, for $\chi=0.5$ and $\chi=1$; $18\times18$ grid. No error bars: deterministic
 eigenvalues.}
 \end{figure*}
+
+\subsection{The bond at second order}
+\label{sec:second}
+
+At second order two pattern waves can carry one wave of the triplet to another. Since
+$\bm G_1+\bm G_2+\bm G_3=0$, the momentum $\bm G_k$ that connects two members of the triplet is
+also $-\bm G_i-\bm G_j$, and this path carries the phase $-\theta_i-\theta_j=\theta_k-\Th$.
+Relative to the first-order bond it has the factor $e^{-i\Th}$, the winding $-2$ in the
+language of Sec.~\ref{sec:nonlinear}. The bond of the ring becomes $t+t_2e^{-i\Th}$ with
+$t_2\propto R^2$, the ring is threaded by the flux $\Th+3\arg(t+t_2e^{-i\Th})$, and the levels
+are, up to a common shift,
+$\lam_n=\lam_0-2|t+t_2e^{-i\Th}|\cos\{[\Th+3\arg(t+t_2e^{-i\Th})+2\pi n]/3\}$. To first order
+in $t_2$,
+\begin{equation}
+\begin{aligned}
+\Delta_{\rm up}&=2\sqrt3\,\Big[t\sin\frac{\Th}{3}-t_2\sin\frac{2\Th}{3}\Big],\\
+\Delta_{\rm low}&=2\sqrt3\,\Big[t\sin\frac{\pi-\Th}{3}+t_2\sin\frac{2(\pi-\Th)}{3}\Big].
+\end{aligned}
+\label{eq:gaps2}
+\end{equation}
+At small $\Th$ the upper gap is $2\sqrt3\,(t-2t_2)\sin(\Th/3)$, while the singlet and the
+doublet at $\Th=0$ are split by $3(t+t_2)$. The two gaps map onto each other under
+$\Th\to\pi-\Th$ together with $t_2\to-t_2$. The relation
+$\Delta_{\rm low}(\Th)=\Delta_{\rm up}(\pi-\Th)$, which holds at first order because
+$\zeta_0\to-\zeta_0$ is then equivalent to $\Th\to\Th+\pi$, is therefore lost at this order,
+and the lower pair stays degenerate at $\Th=\pi$ because the bond is then real.
+
+In the first-order problem $t_2$ is negative. About $90\%$ of it is the path through the
+triplet $-2\bm K_a$ of length $2\kappa$, which lies close to the critical circle: the
+denominator $\kappa L(\kappa)-2\kappa L(2\kappa)$ is $0.076$ at $\eps=0$. The rest is the
+direct term of second order in the product of the kinetic and the magnetic operators. At
+$\eps=0$, $t_2/R^2=-2.13$, $-5.32$, and $-11.3$ for $\mu_r=1.5$, $2$, and $3$, and $t_2$
+vanishes with $\beta$. The relative correction $2|t_2|/t$ of the upper gap at small $\Th$ is
+then $88$, $94$, and $97\,\beta\,\kc R$: it is the second-order effect of the magnetic vertex
+and has opposite signs for the two gaps. Equation~\eqref{eq:gaps2} reproduces both gaps of the
+first-order problem at $\kc R=0.005$ within $0.3\%$, $0.9\%$, and $2\%$ for the three values of
+$\mu_r$, where Eq.~\eqref{eq:gaps} is off by up to $25\%$.
 
 \subsection{Valley Chern numbers}
 
@@ -442,7 +476,11 @@ Table~\ref{tab:winding} lists the phases of the bonds and their contributions to
 splitting. The exact reduction reproduces the splitting of the full bands. For $\chi=0.5$ the
 bond within the first triplet contributes $0.023$, the value of the leading-order law, and the
 bonds between the triplets add $0.029$: the mass is larger because the second triplet mixes
-into the doublet with a phase of the same sign. For $\chi=0.5$ this can be followed
+into the doublet with a phase of the same sign. At small amplitude this mixing is the bond
+$t_2$ of Eq.~\eqref{eq:gaps2}: the path from $\bm a_{i+1}$ through $\bm b_{i-1}$ to $\bm a_i$
+is the product $c_-c_+^*$, of phase $-2\Th/3$ at lowest order, and eliminating the second
+triplet to second order gives back the ring of Sec.~\ref{sec:mass} with the bond
+$t+t_2e^{-i\Th}$. For $\chi=0.5$ this can be followed
 analytically: the second-order operators of the $\Th=0$ crystal, re-phased by the winding rule,
 give $0.0584$--$0.0590$ against $0.0586$ for the exact reduction at $\Th=0.019$. For $\chi=1$
 the expansion in the amplitude fails already for the levels at $\Th=0$, and the decomposition
@@ -475,11 +513,6 @@ value is $|c|/2=0.155$. The Berry flux of the split bands within $|\bm q|\le0.05
 $+0.084$ and $-0.050$ at $\Th=0.24$, against $\pm0.083$ for a massive Dirac point with the
 measured $m$ and $v$.
 
-\section{Walls of the triad phase}
-\label{sec:walls}
-
-\subsection{One mode per valley}
-
 \begin{figure*}
 \centering
 \includegraphics{../figures/fig4_wall_modes.pdf}
@@ -491,6 +524,11 @@ $60\%$ of their weight at wall $A$ (circles) and wall $B$ (triangles), other sta
 (c) Profile of the circled mode, averaged over $y$, and the decay $e^{-2|x|/\xi}$ with
 $\xi=v/m$. (d) Its real part on the pattern (contours: spike tips).}
 \end{figure*}
+
+\section{Walls of the triad phase}
+\label{sec:walls}
+
+\subsection{One mode per valley}
 
 
 Consider a wall along $y$ across which $\Th$ changes sign. Near $K$ the two bands of the
@@ -692,7 +730,10 @@ $\Delta_{\rm up}=(t/3R)$ times the depth difference at leading order. More gener
 is the sum of the phases of the three first Fourier components of the measured profile, which
 does not depend on the choice of origin. With $\Theta$ and the amplitude known, the gap at $K$
 is predicted without a free parameter, by Eq.~\eqref{eq:gaps} at leading order and by
-Table~\ref{tab:states} on the nonlinear states. For orientation we convert the state
+Table~\ref{tab:states} on the nonlinear states. The splitting of the singlet and the doublet
+at $K$ for $\Th=0$ is $3(t+t_2)$ and not $3t$ [Eq.~\eqref{eq:gaps2}], so that a coupling
+inferred from it underestimates the mass, by a factor $1.7$ on the nonlinear state of
+$\chi=0.5$; conversely, this splitting and the mass together determine both bonds. For orientation we convert the state
 $\Theta=0.39$ of Table~\ref{tab:states} with $\rho=1324$~kg/m$^3$ and
 $\sigma=0.059$~N/m, the constants of the aqueous ferrofluid of Ref.~\cite{boyer2009}. The pattern wavelength is 13.4~mm, the gap at $K$ extends from 5.06 to
 5.48~Hz, the wall mode is 26~mm wide, about two wavelengths, and travels at 3.3~cm/s. These

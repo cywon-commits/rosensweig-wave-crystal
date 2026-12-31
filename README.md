@@ -84,6 +84,7 @@ python 05_limits.py
 python 06_theta_susceptibility.py
 python 07_wall_profile.py
 python 08_viscous_damping.py    # ~30 s
+python 21_second_order_bond.py  # seconds; second-order ring bond t2 (paper Sec. III B) -> data/second_order_bond.json
 python make_figures.py
 cd .. && python -m pytest tests
 ```
