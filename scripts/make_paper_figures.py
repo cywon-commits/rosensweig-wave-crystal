@@ -185,12 +185,19 @@ def fig3():
         s = g[np.isclose(g['kcR'], R)][::2]
         ax.plot(s['Theta'] / np.pi, s['gap_upper_norm'], mk, ms=ms, mfc='white' if R > 0.001 else C1, mec=C1, mew=0.7)
         ax.plot(s['Theta'] / np.pi, s['gap_lower_norm'], mk, ms=ms, mfc='white' if R > 0.001 else CB, mec=CB, mew=0.7)
-        ax.plot([], [], mk, ms=ms, mfc='white' if R > 0.001 else 'k', mec='k', mew=0.7, label=r'$k_cR = %g$' % R)
+        ax.plot([], [], mk, ms=ms, mfc='white' if R > 0.001 else 'k', mec='k', mew=0.7, label=r'$k_cR=%g$' % R)
+    # Eq. (gaps2): first order in the second-order bond t2 (data/second_order_bond.json, mu_r = 2)
+    so = json.loads((DATA / 'second_order_bond.json').read_text())['by_mu']['2']
+    for R in (0.002, 0.01):
+        r2 = so['t2_levels'] * R / so['t_levels']
+        ax.plot(Th / np.pi, np.sin(Th / 3) - r2 * np.sin(2 * Th / 3), ':', color=C1, lw=0.9)
+        ax.plot(Th / np.pi, np.sin((np.pi - Th) / 3) + r2 * np.sin(2 * (np.pi - Th) / 3), ':', color=CB, lw=0.9)
+    ax.plot([], [], ':', color='k', lw=0.9, label='Eq. (12)')
     ax.text(0.62, 0.40, r'upper gap: $\sin(\Theta/3)$', color=C1, fontsize=7, rotation=27)
     ax.text(0.10, 0.84, r'lower gap: $\sin[(\pi-\Theta)/3]$', color=CB, fontsize=7, rotation=-24)
-    ax.set(xlabel=r'$\Theta/\pi$', ylabel=r'$K$-point gap / $2\sqrt{3}\,t$', xlim=(-0.03, 1.03), ylim=(-0.04, 1.4),
+    ax.set(xlabel=r'$\Theta/\pi$', ylabel=r'$K$-point gap / $2\sqrt{3}\,t$', xlim=(-0.03, 1.03), ylim=(-0.04, 1.55),
            title=r'$O(R)$ model: flux law as $R\to0$')
-    ax.legend(loc='upper center', ncol=3, handletextpad=0.2, columnspacing=0.9, borderaxespad=0.2)
+    ax.legend(loc='upper center', ncol=2, handletextpad=0.3, columnspacing=1.2, handlelength=1.6, borderaxespad=0.2)
     for chi in (0.5, 1.0):
         t = csv(f'nonlinear_dirac_chi{chi:g}_N18.csv')
         P = M.params(0.0, 1 + chi)

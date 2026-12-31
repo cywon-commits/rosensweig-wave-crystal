@@ -289,7 +289,8 @@ $\Gamma$.}
 \includegraphics{../figures/fig3_gap_theta.pdf}
 \caption{\label{fig:gaps}The gaps at $K$ follow the flux law at small amplitude, and nonlinear
 equilibria exceed it. (a) Gaps of the first-order plane-wave problem in units of $2\sqrt3\,t$
-for three amplitudes (symbols) and Eq.~\eqref{eq:gaps} (lines); $\mu_r=2$, $\eps=0$. (b) Upper
+for three amplitudes (symbols), Eq.~\eqref{eq:gaps} (solid and dashed lines), and
+Eq.~\eqref{eq:gaps2} for $\kc R=0.002$ and $0.01$ (dotted lines); $\mu_r=2$, $\eps=0$. (b) Upper
 gap of nonlinear template-driven hexagons divided by Eq.~\eqref{eq:gaps} evaluated at the
 measured amplitude, for $\chi=0.5$ and $\chi=1$; $18\times18$ grid. No error bars: deterministic
 eigenvalues.}
@@ -330,7 +331,8 @@ vanishes with $\beta$. The relative correction $2|t_2|/t$ of the upper gap at sm
 then $88$, $94$, and $97\,\beta\,\kc R$: it is the second-order effect of the magnetic vertex
 and has opposite signs for the two gaps. Equation~\eqref{eq:gaps2} reproduces both gaps of the
 first-order problem at $\kc R=0.005$ within $0.3\%$, $0.9\%$, and $2\%$ for the three values of
-$\mu_r$, where Eq.~\eqref{eq:gaps} is off by up to $25\%$.
+$\mu_r$, where Eq.~\eqref{eq:gaps} is off by up to $25\%$; at $\kc R=0.01$ it accounts for
+most of the deviation [dotted lines in Fig.~\ref{fig:gaps}(a)].
 
 \subsection{Valley Chern numbers}
 
@@ -887,6 +889,16 @@ of $C_3$ make the assignment of the doublets independent of the order. All resul
 group and all results for $\chi=1$ beyond the mass of the upper doublet are to be read with
 this limitation.
 
+\emph{Independent solver.} The mass was recomputed with a solver that shares no code with the
+one above: a spectral Dirichlet-to-Neumann formulation of the same free-surface problem, with
+a pressure of the symmetry of the template in place of the template. At the same lattice
+constant and field it gives, for $\chi=0.5$, the six levels at $K$ of the $\Th=0$ crystal
+within $0.8\%$ and the splitting per unit $\Th$ $0.056$, against $0.0565$. For $\chi=1$ it
+gives $0.157$ at its highest resolution and $0.162$ at the next lower one, against $0.155$;
+there its levels at $\Th=0$ differ from ours by up to $6\%$ and its doublet has a numerical
+splitting of $8\times10^{-4}$, so that this case is confirmed only within the resolution of
+the second solver.
+
 \emph{Projected bands.} At fixed $k_y$ the bands were sampled at 21 values of $k_x$ in
 $[0,\kc/2]$ for $|q_y|\le0.06\,\kc$ and at 11 values for $|q_y|=0.08\,\kc$ and $0.10\,\kc$.
 Because the band edges lie at $k_x=0$ and $\kc/2$, both of which are sampled, the ranges of
@@ -905,7 +917,8 @@ $9\times10^{-5}$ in $\omega^2$, $1.2\%$ of the gap.
 
 \emph{Code and data.} The scripts and data files that produce every figure and table are in
 the repository \url{https://github.com/cywon-commits/rosensweig-wave-crystal}; its README lists
-the script for each of them. \todo{Version tag of the submitted state.}
+the script for each of them. The second solver is the package of
+\url{https://github.com/cywon-commits/rosensweig-lattice-dynamics}. \todo{Version tag of the submitted state.}
 
 \bibliography{refs}
 

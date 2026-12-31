@@ -17,6 +17,7 @@
 | Q_top 0.189 at kcR = 0.01, scaled viscosity 0.021 | data/viscous_damping.csv | yes |
 | 13.4 mm; 5.06-5.48 Hz; 26 mm; 3.3 cm/s; 0.46 Pa; 1e-3 of H_c | data/experiment_numbers.json | yes (13.39; 5.057-5.478; 25.5; 3.33; 0.462; 0.0014) |
 | t2/R^2 = -2.13, -5.32, -11.3; 88, 94, 97 beta k_c R; 0.3, 0.9, 2 %; 25 %; denominator 0.076 (Sec. III B, added 2026-12-31) | data/second_order_bond.json | yes |
+| Independent solver: 0.056, 0.157 (0.162), levels within 0.8 % / 6 %, 8e-4 (Appendix C) | data/dn_check.json; 0.162 from the stored nmax 4 file of the other repository | yes |
 | t/R = 0.089 + 0.756 beta | Eq. (9) evaluated at eps = 0 | yes |
 | Hollow depth difference 6 sqrt(3) R sin(Theta/3) (new in W4) | identity checked numerically; solver state Theta = 0.39 gives 0.173 against 0.180 from the first harmonic alone | yes, 4 % from higher harmonics |
 

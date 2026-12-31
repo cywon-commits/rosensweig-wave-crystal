@@ -105,3 +105,18 @@ Deviations from the proposal:
 - Proposal item C (independent solver, 0.0559 and 0.157): NOT applied. The numbers are from a code outside this repository
   and the way to cite it is the author's decision.
 - Fig. 3(a) (optional dotted line for Eq. (gaps2)): not changed.
+
+## 2026-12-31 (second entry): independent solver (proposal item C) and Fig. 3(a)
+
+New calculation, re-run here (script 22_dn_check.py -> data/dn_check.json, dn_check_chi0.5.npz, dn_check_chi1.npz;
+solver: rosensweig-lattice-dynamics @ 82fbeef, scripts/kpoint_gap.py, a code that shares nothing with hexcell):
+- chi = 0.5 (nmax 6, k* = 0.99522, eps = -0.00027, k_c R = 0.084): splitting per Theta 0.0557 between Theta = 0.032 and 0.064
+  (0.0558 from the origin); this paper 0.0565 (1.3 %). Six levels at Theta = 0 agree within 0.3-0.8 %. The proposal quoted 0.0559.
+- chi = 1 (mapped DN, nmax 5, k* = 0.95747, eps = -0.00072): 0.1571 between the two forced states (0.160 from the origin);
+  this paper 0.155. Levels at Theta = 0 differ by 0.5-6 %; the upper doublet has a numerical splitting 8.2e-4 at Theta = 0.
+  The value 0.162 at nmax 4 is from the stored file of that repository and was not re-run here.
+- The same runs give the factor 1.66 between the mass and the estimate from the Theta = 0 splitting at chi = 0.5 (Discussion: 1.7).
+
+Manuscript: paragraph "Independent solver" in Appendix C; the code statement names the second repository.
+Figure 3(a): dotted lines for Eq. (gaps2) at k_c R = 0.002 and 0.01 (t, t2 from data/second_order_bond.json); legend in two
+rows, y range raised to 1.55; caption and one sentence of Sec. III B updated. Panel (b) unchanged.

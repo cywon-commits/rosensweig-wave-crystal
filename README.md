@@ -104,6 +104,7 @@ python 12_kpoint_phases.py 1.0 18 12 1e-4,3e-4,1e-3
 python 13_winding_model.py 0.5 18 12 3e-4 && python 13_winding_model.py 1.0 18 12 3e-4
 python 14_band_path.py orm && python 14_band_path.py nl 0.5 18 12 1.669e-2      # Gamma-M-K-Gamma bands, ~17 min
 python 15_gap_vs_theta.py && python make_paper_figures.py
+python 22_dn_check.py <rld checkout at 82fbeef or later>   # independent DN solver: mass at chi = 0.5, 1 (~17 min) -> data/dn_check.json
 python make_fig_nonlinear.py
 ```
 
